@@ -1,71 +1,141 @@
 @extends('layouts.app')
 
-@section('title', 'Zonas de Cobertura - Rivas Comunicaciones')
+@section('title', 'Zonas de Cobertura - Pinotepa Nacional y Comunidades')
 
 @section('content')
-<div class="container py-5">
-    <!-- Header -->
-    <div class="text-center mb-5">
-        <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill fw-bold text-uppercase">Expansión de Red</span>
-        <h1 class="display-5 fw-bold mt-2">Mapa y Zonas de Cobertura</h1>
-        <p class="lead text-muted mx-auto" style="max-width: 700px;">
-            Llegamos a las principales colonias, fraccionamientos y áreas comerciales con fibra óptica de última milla y enlaces inalámbricos de alta capacidad.
+<!-- Header Cobertura -->
+<section class="py-5" style="background: linear-gradient(180deg, #0a1128 0%, #0d1838 100%); border-bottom: 1px solid rgba(255,255,255,0.06);">
+    <div class="container py-3 text-center">
+        <div class="d-inline-flex align-items-center gap-2 px-3 py-1_5 rounded-pill mb-3" style="background-color: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);">
+            <span class="status-dot"></span>
+            <span class="text-light small fw-medium" style="font-size: 0.8125rem;">Cobertura Activa en la Región • Expansión Continua</span>
+        </div>
+        <h1 class="display-5 fw-extrabold text-white tracking-tight mb-2">Comunidades y Zonas de Cobertura</h1>
+        <p class="lead text-light opacity-80 mx-auto mb-0" style="max-width: 680px; font-size: 1.1rem; line-height: 1.7;">
+            Conectamos a hogares, escuelas y comercios con internet de alta velocidad y enlaces dedicados en Pinotepa Nacional, San Juan Colorado, Collantes y localidades vecinas.
         </p>
     </div>
+</section>
 
-    <!-- Zonas Activas -->
+<div class="container py-5">
     <div class="row g-4 mb-5">
         <div class="col-lg-8">
-            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
-                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
-                    <h4 class="fw-bold mb-0 text-primary"><i class="bi bi-geo-alt-fill me-2"></i> Colonias con Red Activa</h4>
-                    <span class="badge bg-success-subtle text-success px-3 py-2 rounded-pill">
-                        <i class="bi bi-broadcast me-1"></i> Fibra Óptica Disponible
+            <div class="card border rounded-4 p-4 bg-white shadow-sm mb-4" style="border-color: var(--rc-border) !important;">
+                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2 pb-3 border-bottom">
+                    <div>
+                        <h4 class="fw-bold mb-1 text-dark fs-5"><i class="bi bi-geo-alt-fill text-primary me-2"></i> Localidades con Servicio Activo</h4>
+                        <small class="text-secondary">Verifica la disponibilidad técnica en tu comunidad</small>
+                    </div>
+                    <span class="badge py-2 px-3 rounded-pill text-success" style="background-color: #ecfdf5; border: 1px solid #a7f3d0; font-weight: 600;">
+                        <i class="bi bi-broadcast me-1"></i> Red Operativa
                     </span>
                 </div>
 
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <div class="border rounded-3 p-3 bg-light">
-                            <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> Zona Centro y Alrededores</h6>
-                            <ul class="list-unstyled small text-muted mb-0 ps-3">
-                                <li>• Centro Histórico</li>
-                                <li>• Col. Las Palmas</li>
-                                <li>• Barrio de San Juan</li>
-                                <li>• Fracc. Los Arcos</li>
-                            </ul>
+                <!-- Buscador Rápido de Comunidad -->
+                <div class="mb-4">
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                        <input type="text" id="filtroComunidad" class="form-control bg-light border-start-0" placeholder="Escribe tu comunidad (ej. Collantes, San Juan Colorado, La Cruz...)" onkeyup="filtrarComunidades()">
+                    </div>
+                </div>
+
+                <div class="row g-3" id="listaComunidades">
+                    <!-- Grupo 1 -->
+                    <div class="col-md-6 item-comunidad">
+                        <div class="border rounded-3 p-3 bg-light h-100" style="border-color: var(--rc-border) !important;">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> La Cruz Pinotepa Nacional</h6>
+                                <span class="badge bg-success-subtle text-success small">Activo</span>
+                            </div>
+                            <p class="small text-secondary mb-0">Instalación residencial y comercial disponible de 10 a 20 Mbps.</p>
                         </div>
                     </div>
-                    <div class="col-md-6">
-                        <div class="border rounded-3 p-3 bg-light">
-                            <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> Zona Norte & Residencial</h6>
-                            <ul class="list-unstyled small text-muted mb-0 ps-3">
-                                <li>• Col. Bellavista</li>
-                                <li>• Fracc. Real del Bosque</li>
-                                <li>• Lomas de Guadalupe</li>
-                                <li>• Col. Vista Hermosa</li>
-                            </ul>
+
+                    <!-- Grupo 2 -->
+                    <div class="col-md-6 item-comunidad">
+                        <div class="border rounded-3 p-3 bg-light h-100" style="border-color: var(--rc-border) !important;">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> El Carrizo Pinotepa</h6>
+                                <span class="badge bg-success-subtle text-success small">Activo</span>
+                            </div>
+                            <p class="small text-secondary mb-0">Cobertura completa en zona de El Carrizo con soporte local.</p>
                         </div>
                     </div>
-                    <div class="col-md-6">
-                        <div class="border rounded-3 p-3 bg-light">
-                            <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> Zona Oriente & Industrial</h6>
-                            <ul class="list-muted small text-muted mb-0 ps-3">
-                                <li>• Parque Industrial San Carlos</li>
-                                <li>• Col. Plan de Ayala</li>
-                                <li>• Fracc. Las Torres</li>
-                                <li>• Boulevard Morelos</li>
-                            </ul>
+
+                    <!-- Grupo 3 -->
+                    <div class="col-md-6 item-comunidad">
+                        <div class="border rounded-3 p-3 bg-light h-100" style="border-color: var(--rc-border) !important;">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> Piedra Blanca</h6>
+                                <span class="badge bg-success-subtle text-success small">Activo</span>
+                            </div>
+                            <p class="small text-secondary mb-0">Enlaces estables para hogares, tienditas y estudiantes.</p>
                         </div>
                     </div>
-                    <div class="col-md-6">
-                        <div class="border rounded-3 p-3 bg-light">
-                            <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-clock-history text-warning me-2"></i> Zonas en Despliegue (Próximamente)</h6>
-                            <ul class="list-unstyled small text-muted mb-0 ps-3">
-                                <li>• Col. Mirador del Sol</li>
-                                <li>• San Mateo Tepetate</li>
-                                <li>• Fracc. Campo Verde</li>
-                            </ul>
+
+                    <!-- Grupo 4 -->
+                    <div class="col-md-6 item-comunidad">
+                        <div class="border rounded-3 p-3 bg-light h-100" style="border-color: var(--rc-border) !important;">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> Cerro de la Esperanza (El Chivo)</h6>
+                                <span class="badge bg-success-subtle text-success small">Activo</span>
+                            </div>
+                            <p class="small text-secondary mb-0">Servicio de alta potencia con línea de vista optimizada.</p>
+                        </div>
+                    </div>
+
+                    <!-- Grupo 5 -->
+                    <div class="col-md-6 item-comunidad">
+                        <div class="border rounded-3 p-3 bg-light h-100" style="border-color: var(--rc-border) !important;">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> Pocitos</h6>
+                                <span class="badge bg-success-subtle text-success small">Activo</span>
+                            </div>
+                            <p class="small text-secondary mb-0">Conexión continua sin caídas para toda la comunidad.</p>
+                        </div>
+                    </div>
+
+                    <!-- Grupo 6 -->
+                    <div class="col-md-6 item-comunidad">
+                        <div class="border rounded-3 p-3 bg-light h-100" style="border-color: var(--rc-border) !important;">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> Collantes</h6>
+                                <span class="badge bg-success-subtle text-success small">Activo</span>
+                            </div>
+                            <p class="small text-secondary mb-0">Cobertura amplia en Collantes para familias y negocios.</p>
+                        </div>
+                    </div>
+
+                    <!-- Grupo 7 -->
+                    <div class="col-md-6 item-comunidad">
+                        <div class="border rounded-3 p-3 bg-light h-100" style="border-color: var(--rc-border) !important;">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> La Boquilla</h6>
+                                <span class="badge bg-success-subtle text-success small">Activo</span>
+                            </div>
+                            <p class="small text-secondary mb-0">Señal de internet estable y soporte presencial ágil.</p>
+                        </div>
+                    </div>
+
+                    <!-- Grupo 8 -->
+                    <div class="col-md-6 item-comunidad">
+                        <div class="border rounded-3 p-3 bg-light h-100" style="border-color: var(--rc-border) !important;">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> Morelos</h6>
+                                <span class="badge bg-success-subtle text-success small">Activo</span>
+                            </div>
+                            <p class="small text-secondary mb-0">Acceso a paquetes de 10, 15 y 20 Mbps con módem incluido.</p>
+                        </div>
+                    </div>
+
+                    <!-- Grupo 9 -->
+                    <div class="col-md-6 item-comunidad">
+                        <div class="border rounded-3 p-3 bg-light h-100" style="border-color: var(--rc-border) !important;">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> San Juan Colorado</h6>
+                                <span class="badge bg-success-subtle text-success small">Activo</span>
+                            </div>
+                            <p class="small text-secondary mb-0">Presencia técnica y atención rápida para nuevas contrataciones.</p>
                         </div>
                     </div>
                 </div>
@@ -73,19 +143,44 @@
         </div>
 
         <div class="col-lg-4">
-            <div class="card border-0 shadow-sm rounded-4 p-4 bg-primary text-white">
-                <h4 class="fw-bold text-white mb-3"><i class="bi bi-question-circle-fill me-2"></i> ¿Tu colonia no aparece?</h4>
-                <p class="small text-light opacity-90 mb-4">
-                    Estamos expandiendo nuestra red continuamente. Envíanos tu ubicación para que nuestros ingenieros verifiquen la factibilidad técnica en tu domicilio.
+            <div class="card rounded-4 p-4 text-white shadow-sm h-100" style="background-color: var(--rc-dark); border: 1px solid rgba(255,255,255,0.08);">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <i class="bi bi-pin-map-fill text-primary fs-4"></i>
+                    <h5 class="fw-bold text-white mb-0">¿Tu comunidad está cerca?</h5>
+                </div>
+                <p class="small text-light opacity-80 mb-4" style="line-height: 1.7;">
+                    Continuamente instalamos nuevas torres y enlaces en la región. Envíanos tu ubicación por WhatsApp para que nuestros técnicos verifiquen la línea de vista hasta tu domicilio.
                 </p>
-                <a href="{{ route('reservaciones.create') }}" class="btn btn-light text-primary fw-bold w-100 py-2 mb-2 shadow-sm">
-                    <i class="bi bi-pin-map me-1"></i> Validar Factibilidad
-                </a>
-                <a href="{{ route('contacto') }}" class="btn btn-outline-light w-100 py-2">
-                    <i class="bi bi-envelope me-1"></i> Contactar a Ventas
-                </a>
+                <div class="d-flex flex-column gap-2 mt-auto">
+                    <a href="{{ route('reservaciones.create') }}" class="btn btn-brand-primary w-100 py-2_5 fw-semibold">
+                        <i class="bi bi-calendar-check me-1"></i> Agendar Instalación
+                    </a>
+                    <a href="https://wa.me/529541234567?text=Hola,%20quisiera%20consultar%20si%20llega%20el%20internet%20a%20mi%20comunidad." 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       class="btn btn-brand-outline-light w-100 py-2_5">
+                        <i class="bi bi-whatsapp text-success me-1"></i> Consultar por WhatsApp
+                    </a>
+                </div>
             </div>
         </div>
     </div>
 </div>
+
+@push('scripts')
+<script>
+    function filtrarComunidades() {
+        var input = document.getElementById('filtroComunidad').value.toLowerCase();
+        var items = document.querySelectorAll('.item-comunidad');
+        items.forEach(function(item) {
+            var text = item.textContent.toLowerCase();
+            if (text.includes(input)) {
+                item.style.display = '';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    }
+</script>
+@endpush
 @endsection

@@ -79,7 +79,7 @@
             <div class="card border-0 shadow-sm rounded-4 p-4 bg-light mb-4">
                 <h5 class="fw-bold mb-3 text-dark"><i class="bi bi-building-fill text-primary me-2"></i> Oficina Central</h5>
                 <p class="text-muted small mb-3">
-                    Av. Telecomunicaciones #100, Col. Centro, Morelos, México.<br>
+                    Av. Principal s/n, Col. Centro, Pinotepa Nacional, Oaxaca, México.<br>
                     Estacionamiento para clientes disponible.
                 </p>
 
@@ -91,8 +91,8 @@
                 </ul>
 
                 <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-telephone-inbound-fill text-primary me-2"></i> Líneas Telefónicas</h6>
-                <p class="small text-muted mb-1"><strong>Atención a Clientes:</strong> (777) 123-4567</p>
-                <p class="small text-muted mb-0"><strong>Soporte Técnico 24/7:</strong> (777) 987-6543</p>
+                <p class="small text-muted mb-1"><strong>Atención a Clientes:</strong> (954) 123-4567</p>
+                <p class="small text-muted mb-0"><strong>Soporte Técnico 24/7:</strong> (954) 987-6543</p>
             </div>
 
             <div class="card border-0 shadow-sm rounded-4 p-4 bg-dark text-white">

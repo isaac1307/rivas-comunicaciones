@@ -65,47 +65,36 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // 2. Planes de Internet
-        $plan50 = Plan::firstOrCreate(
-            ['nombre' => 'Plan Fibra Básico 50 Megas'],
+        // 2. Planes de Internet Reales (Costa Chica / Pinotepa)
+        $plan10 = Plan::firstOrCreate(
+            ['nombre' => 'Plan 10 Megas'],
             [
-                'velocidad_descarga' => 50,
-                'velocidad_carga' => 25,
-                'precio_mensual' => 349.00,
-                'descripcion' => 'Ideal para navegación básica, redes sociales y música en streaming en 2 a 3 dispositivos.',
+                'velocidad_descarga' => 10,
+                'velocidad_carga' => 10,
+                'precio_mensual' => 300.00,
+                'descripcion' => 'Internet simétrico ideal para navegación esencial, mensajería, redes sociales y música en streaming.',
                 'estado' => 'activo',
             ]
         );
 
-        $plan100 = Plan::firstOrCreate(
-            ['nombre' => 'Plan Fibra Familiar 100 Megas'],
+        $plan15 = Plan::firstOrCreate(
+            ['nombre' => 'Plan 15 Megas'],
             [
-                'velocidad_descarga' => 100,
-                'velocidad_carga' => 50,
-                'precio_mensual' => 499.00,
-                'descripcion' => 'Excelente para familias, videollamadas escolares y streaming simultáneo en Full HD y 4K.',
+                'velocidad_descarga' => 15,
+                'velocidad_carga' => 15,
+                'precio_mensual' => 350.00,
+                'descripcion' => 'Velocidad simétrica excelente para hogares, trabajo remoto, clases y video en Full HD.',
                 'estado' => 'activo',
             ]
         );
 
-        $plan200 = Plan::firstOrCreate(
-            ['nombre' => 'Plan Fibra Gamer 200 Megas'],
+        $plan20 = Plan::firstOrCreate(
+            ['nombre' => 'Plan 20 Megas'],
             [
-                'velocidad_descarga' => 200,
-                'velocidad_carga' => 100,
-                'precio_mensual' => 699.00,
-                'descripcion' => 'Baja latencia optimizada para gaming competitivo en línea, descargas ultrarrápidas y trabajo remoto intensivo.',
-                'estado' => 'activo',
-            ]
-        );
-
-        $plan500 = Plan::firstOrCreate(
-            ['nombre' => 'Plan Fibra Pro 500 Megas'],
-            [
-                'velocidad_descarga' => 500,
-                'velocidad_carga' => 250,
-                'precio_mensual' => 999.00,
-                'descripcion' => 'Máxima potencia para oficinas y usuarios exigentes con alta demanda de ancho de banda simultáneo.',
+                'velocidad_descarga' => 20,
+                'velocidad_carga' => 20,
+                'precio_mensual' => 400.00,
+                'descripcion' => 'Máxima potencia para familias con múltiples dispositivos conectados, streaming 4K y gaming con baja latencia.',
                 'estado' => 'activo',
             ]
         );
@@ -120,27 +109,27 @@ class DatabaseSeeder extends Seeder
                 'estado' => 'activa',
             ]
         );
-        $promoApertura->planes()->syncWithoutDetaching([$plan100->id, $plan200->id]);
+        $promoApertura->planes()->syncWithoutDetaching([$plan15->id, $plan20->id]);
 
         $promoGamer = Promocion::firstOrCreate(
             ['titulo' => 'Doble de Velocidad por 3 Meses'],
             [
-                'descripcion' => 'Contrata el plan de 100 Megas y navega a 200 Megas durante tus primeros 90 días de servicio.',
+                'descripcion' => 'Contrata el plan de 15 Megas y navega a 20 Megas durante tus primeros 90 días de servicio.',
                 'fecha_inicio' => now()->subDays(5)->toDateString(),
                 'fecha_vencimiento' => now()->addDays(20)->toDateString(),
                 'estado' => 'activa',
             ]
         );
-        $promoGamer->planes()->syncWithoutDetaching([$plan100->id]);
+        $promoGamer->planes()->syncWithoutDetaching([$plan15->id]);
 
         // 4. Clientes de Ejemplo
         $cliente1 = Cliente::firstOrCreate(
-            ['telefono' => '7771234567'],
+            ['telefono' => '9541234567'],
             [
                 'nombre_completo' => 'María Elena Sánchez Rosas',
-                'direccion' => 'Av. Revolución #45, Col. Centro, C.P. 62000',
+                'direccion' => 'Calle Principal #45, Col. Centro, La Cruz, Pinotepa Nacional',
                 'correo_electronico' => 'maria.sanchez@ejemplo.com',
-                'plan_id' => $plan100->id,
+                'plan_id' => $plan15->id,
                 'fecha_alta' => now()->subMonths(6)->toDateString(),
                 'estado' => 'activo',
                 'notas' => 'ONT Huawei GPON #HW-78923. Cliente cumplido.',
@@ -148,12 +137,12 @@ class DatabaseSeeder extends Seeder
         );
 
         $cliente2 = Cliente::firstOrCreate(
-            ['telefono' => '7779876543'],
+            ['telefono' => '9549876543'],
             [
                 'nombre_completo' => 'Alejandro Morales Cruz',
-                'direccion' => 'Calle Nogales #12, Fracc. Los Arcos',
+                'direccion' => 'Av. Independencia #12, Collantes, Pinotepa Nacional',
                 'correo_electronico' => 'alejandro.morales@ejemplo.com',
-                'plan_id' => $plan200->id,
+                'plan_id' => $plan20->id,
                 'fecha_alta' => now()->subMonths(2)->toDateString(),
                 'estado' => 'activo',
                 'notas' => 'Requiere IP fija para servidor de cámaras.',
@@ -164,11 +153,11 @@ class DatabaseSeeder extends Seeder
         if (Reservacion::count() === 0) {
             Reservacion::create([
                 'nombre_solicitante' => 'Laura Patricia Gómez',
-                'telefono' => '7774567890',
-                'direccion' => 'Calle Magnolia #33, Col. Bellavista',
+                'telefono' => '9544567890',
+                'direccion' => 'Calle Benito Juárez #33, San Juan Colorado',
                 'correo_electronico' => 'laura.gomez@ejemplo.com',
                 'tipo_servicio' => 'instalacion_nueva',
-                'plan_id' => $plan100->id,
+                'plan_id' => $plan15->id,
                 'fecha_solicitada' => now()->addDays(2)->toDateString(),
                 'observaciones' => 'Casa blanca de 2 pisos, portón negro. Preferente por la mañana.',
                 'estado' => 'pendiente',
@@ -176,11 +165,11 @@ class DatabaseSeeder extends Seeder
 
             Reservacion::create([
                 'nombre_solicitante' => 'Héctor Jiménez Ortiz',
-                'telefono' => '7776543210',
-                'direccion' => 'Av. Cuauhtémoc #88, Col. Plan de Ayala',
+                'telefono' => '9546543210',
+                'direccion' => 'Carretera Costera #88, El Carrizo, Pinotepa',
                 'correo_electronico' => 'hector.j@ejemplo.com',
                 'tipo_servicio' => 'instalacion_nueva',
-                'plan_id' => $plan200->id,
+                'plan_id' => $plan20->id,
                 'fecha_solicitada' => now()->addDays(1)->toDateString(),
                 'observaciones' => 'Cuadrilla técnica asignada: Unidad 04.',
                 'estado' => 'programada',
