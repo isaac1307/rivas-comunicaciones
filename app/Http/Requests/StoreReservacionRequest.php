@@ -16,6 +16,19 @@ class StoreReservacionRequest extends FormRequest
     }
 
     /**
+     * Prepara los datos antes de la validación.
+     * Si vienen 'comunidad' y 'calle_numero', los fusiona en 'direccion'.
+     */
+    protected function prepareForValidation(): void
+    {
+        if ((!$this->has('direccion') || empty($this->input('direccion'))) && $this->filled('comunidad') && $this->filled('calle_numero')) {
+            $this->merge([
+                'direccion' => trim($this->input('comunidad') . ', ' . $this->input('calle_numero')),
+            ]);
+        }
+    }
+
+    /**
      * Get the validation rules that apply to the request.
      *
      * @return array<string, ValidationRule|array<mixed>|string>
