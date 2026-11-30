@@ -280,10 +280,49 @@
 
         <div class="row g-4 justify-content-center">
             @forelse ($planesDestacados as $plan)
+                @php
+                    $is10 = $plan->velocidad_descarga == 10;
+                    $is20 = $plan->velocidad_descarga == 20;
+                    $is15 = !$is10 && !$is20;
+
+                    if ($is10) {
+                        $cardClass = 'card-plan-emerald';
+                        $speedBadgeStyle = 'background-color: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;';
+                        $priceBg = 'linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%)';
+                        $priceBorder = '#bbf7d0';
+                        $priceColor = '#065f46';
+                        $checkColor = '#10b981';
+                        $btnClass = 'btn-theme-emerald';
+                    } elseif ($is20) {
+                        $cardClass = 'card-plan-purple';
+                        $speedBadgeStyle = 'background-color: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe;';
+                        $priceBg = 'linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%)';
+                        $priceBorder = '#ddd6fe';
+                        $priceColor = '#5b21b6';
+                        $checkColor = '#8b5cf6';
+                        $btnClass = 'btn-theme-purple';
+                    } else {
+                        $cardClass = 'card-plan-blue';
+                        $speedBadgeStyle = 'background-color: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;';
+                        $priceBg = 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)';
+                        $priceBorder = '#bfdbfe';
+                        $priceColor = '#1e40af';
+                        $checkColor = '#2563eb';
+                        $btnClass = 'btn-brand-primary';
+                    }
+                @endphp
                 <div class="col-lg-4 col-md-6">
-                    <div class="card card-plan h-100 p-4 d-flex flex-column">
-                        <div class="mb-3">
-                            <span class="badge-speed">
+                    <div class="card card-plan {{ $cardClass }} h-100 p-4 d-flex flex-column position-relative">
+                        @if ($is15)
+                            <div class="position-absolute top-0 start-50 translate-middle">
+                                <span class="badge rounded-pill px-3 py-1 text-white shadow-sm fw-semibold" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); font-size: 0.75rem; letter-spacing: 0.02em;">
+                                    <i class="bi bi-star-fill text-warning me-1"></i> Más Popular
+                                </span>
+                            </div>
+                        @endif
+
+                        <div class="mb-3 mt-1">
+                            <span class="badge-speed" style="{{ $speedBadgeStyle }}">
                                 <i class="bi bi-speedometer2 me-1"></i> {{ $plan->velocidad_descarga }} Mbps Simétricos
                             </span>
                         </div>
@@ -291,42 +330,42 @@
                         <h3 class="fw-extrabold text-dark mb-1 fs-4">{{ $plan->nombre }}</h3>
                         <p class="text-muted small mb-3" style="min-height: 42px;">{{ $plan->descripcion ?: 'Conexión simétrica dedicada de fibra óptica de alta velocidad.' }}</p>
                         
-                        <!-- Precio Mensual -->
-                        <div class="py-3 px-3 mb-4 rounded-3 text-center" style="background-color: #f8fafc; border: 1px solid var(--rc-border);">
+                        <!-- Precio Mensual con Color Vibrante -->
+                        <div class="py-3 px-3 mb-4 rounded-3 text-center" style="background: {{ $priceBg }}; border: 1px solid {{ $priceBorder }};">
                             <div class="d-flex justify-content-center align-items-baseline">
-                                <span class="fs-5 fw-bold text-dark me-1">$</span>
-                                <span class="display-6 fw-extrabold text-dark" style="font-variant-numeric: tabular-nums;">{{ number_format($plan->precio_mensual, 2) }}</span>
-                                <span class="text-muted small ms-1">/ mes</span>
+                                <span class="fs-5 fw-bold me-1" style="color: {{ $priceColor }};">$</span>
+                                <span class="display-6 fw-extrabold" style="color: {{ $priceColor }}; font-variant-numeric: tabular-nums;">{{ number_format($plan->precio_mensual, 2) }}</span>
+                                <span class="small ms-1" style="color: {{ $priceColor }}; opacity: 0.85;">/ mes</span>
                             </div>
-                            <span class="text-muted small d-block mt-1" style="font-size: 0.775rem;">IVA incluido • Sin plazo forzoso</span>
+                            <span class="small d-block mt-1" style="color: {{ $priceColor }}; opacity: 0.85; font-size: 0.775rem;">IVA incluido • Sin plazo forzoso</span>
                         </div>
 
                         <!-- Lista de Características -->
                         <ul class="list-unstyled small text-secondary mb-4 d-flex flex-column gap-2 flex-grow-1" style="font-size: 0.9rem;">
                             <li class="d-flex align-items-center gap-2">
-                                <i class="bi bi-check-circle-fill text-primary"></i>
+                                <i class="bi bi-check-circle-fill" style="color: {{ $checkColor }};"></i>
                                 <span><strong>{{ $plan->velocidad_descarga }} Mbps</strong> de descarga garantizada</span>
                             </li>
                             <li class="d-flex align-items-center gap-2">
-                                <i class="bi bi-check-circle-fill text-primary"></i>
+                                <i class="bi bi-check-circle-fill" style="color: {{ $checkColor }};"></i>
                                 <span><strong>{{ $plan->velocidad_carga }} Mbps</strong> de subida simétrica real</span>
                             </li>
                             <li class="d-flex align-items-center gap-2">
-                                <i class="bi bi-check-circle-fill text-primary"></i>
+                                <i class="bi bi-check-circle-fill" style="color: {{ $checkColor }};"></i>
                                 <span>Módem WiFi Doble Banda (2.4 & 5.0 GHz)</span>
                             </li>
                             <li class="d-flex align-items-center gap-2">
-                                <i class="bi bi-check-circle-fill text-primary"></i>
+                                <i class="bi bi-check-circle-fill" style="color: {{ $checkColor }};"></i>
                                 <span>Datos ilimitados sin reducción de velocidad</span>
                             </li>
                             <li class="d-flex align-items-center gap-2">
-                                <i class="bi bi-check-circle-fill text-primary"></i>
+                                <i class="bi bi-check-circle-fill" style="color: {{ $checkColor }};"></i>
                                 <span>Soporte técnico preferente en tu comunidad</span>
                             </li>
                         </ul>
 
-                        <!-- Botón de Contratación -->
-                        <a href="{{ route('reservaciones.create', ['plan_id' => $plan->id]) }}" class="btn btn-brand-primary w-100 py-2_5 fw-semibold mt-auto">
+                        <!-- Botón de Contratación con Color Temático -->
+                        <a href="{{ route('reservaciones.create', ['plan_id' => $plan->id]) }}" class="btn {{ $btnClass }} w-100 py-2_5 fw-semibold mt-auto">
                             Solicitar Este Plan <i class="bi bi-arrow-right ms-1"></i>
                         </a>
                     </div>

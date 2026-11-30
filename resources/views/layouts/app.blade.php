@@ -297,6 +297,52 @@
         footer a:hover {
             color: #60a5fa;
         }
+
+        /* Temas de Color para Tarjetas de Planes */
+        .card-plan-emerald {
+            border-top: 5px solid #10b981 !important;
+            border-color: #d1fae5 !important;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.08) !important;
+        }
+        .card-plan-blue {
+            border-top: 5px solid #2563eb !important;
+            border-color: #bfdbfe !important;
+            box-shadow: 0 14px 34px rgba(37, 99, 235, 0.14) !important;
+            transform: translateY(-4px);
+        }
+        .card-plan-purple {
+            border-top: 5px solid #8b5cf6 !important;
+            border-color: #ede9fe !important;
+            box-shadow: 0 8px 24px rgba(139, 92, 246, 0.08) !important;
+        }
+
+        .btn-theme-emerald {
+            background: linear-gradient(180deg, #10b981 0%, #059669 100%) !important;
+            color: #ffffff !important;
+            border: 1px solid #047857 !important;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+            border-radius: 0.625rem;
+            transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+        .btn-theme-emerald:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+            color: #ffffff !important;
+        }
+
+        .btn-theme-purple {
+            background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%) !important;
+            color: #ffffff !important;
+            border: 1px solid #5b21b6 !important;
+            box-shadow: 0 4px 14px rgba(139, 92, 246, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+            border-radius: 0.625rem;
+            transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+        .btn-theme-purple:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+            color: #ffffff !important;
+        }
     </style>
     @include('partials.motion')
     @stack('styles')
