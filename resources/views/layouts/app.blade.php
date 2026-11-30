@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Rivas Comunicaciones') | Internet de Alta Velocidad en Pinotepa y Comunidades</title>
+    <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
     
     <!-- Google Fonts: Outfit (Titulares de alta gama) & Plus Jakarta Sans (Lectura clara) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -352,11 +353,8 @@
     <!-- Navegación Principal - Minimalista y Clara -->
     <nav class="navbar navbar-expand-lg site-navbar sticky-top py-3">
         <div class="container">
-            <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('home') }}">
-                <span class="d-inline-flex align-items-center justify-content-center rounded-3 text-white" style="background-color: var(--rc-primary); width: 36px; height: 36px; box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25);">
-                    <i class="bi bi-broadcast fs-5"></i>
-                </span>
-                <span class="navbar-brand-logo fs-5">Rivas <span class="fw-normal text-muted">|</span> <span class="fw-semibold text-secondary fs-6">Comunicaciones</span></span>
+            <a class="navbar-brand d-flex align-items-center py-0" href="{{ route('home') }}">
+                <img src="/img/logo.svg" alt="Rivas Comunicaciones" height="46" class="d-inline-block">
             </a>
             
             <button class="navbar-toggler border-0 shadow-none p-1" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Navegación móvil">
@@ -474,11 +472,10 @@
         <div class="container">
             <div class="row g-4">
                 <div class="col-lg-4 col-md-6">
-                    <div class="d-flex align-items-center gap-2 mb-3">
-                        <span class="d-inline-flex align-items-center justify-content-center rounded-3 text-white" style="background-color: var(--rc-primary); width: 34px; height: 34px;">
-                            <i class="bi bi-broadcast"></i>
-                        </span>
-                        <h5 class="text-white fw-bold mb-0">Rivas Comunicaciones</h5>
+                    <div class="mb-3">
+                        <div class="px-3 py-2 bg-white rounded-3 d-inline-block shadow-sm">
+                            <img src="/img/logo.svg" alt="Rivas Comunicaciones" height="34" class="d-block">
+                        </div>
                     </div>
                     <p class="small text-secondary mb-3" style="line-height: 1.7;">
                         Proveedor local de infraestructura de telecomunicaciones. Conectamos hogares, comercios y escuelas en Pinotepa Nacional, San Juan Colorado, Collantes, El Carrizo, Piedra Blanca y localidades de la región con internet de alta velocidad y estabilidad continua.
