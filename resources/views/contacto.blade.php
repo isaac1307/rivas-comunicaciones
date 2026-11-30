@@ -5,8 +5,7 @@
 @section('content')
 <div class="container py-5">
     <div class="text-center mb-5">
-        <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill fw-bold text-uppercase">Estamos para Ayudarte</span>
-        <h1 class="display-5 fw-bold mt-2">Centro de Contacto & Atención</h1>
+        <h1 class="display-5 fw-bold mb-2">Centro de Contacto & Atención</h1>
         <p class="lead text-muted mx-auto" style="max-width: 650px;">
             ¿Tienes dudas sobre nuestros servicios, facturación o deseas contratar? Envíanos un mensaje o comunícate por nuestras líneas directas.
         </p>

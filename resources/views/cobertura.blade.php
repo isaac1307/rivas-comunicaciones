@@ -26,7 +26,7 @@
                         <h4 class="fw-bold mb-1 text-dark fs-5"><i class="bi bi-geo-alt-fill text-primary me-2"></i> Localidades con Servicio Activo</h4>
                         <small class="text-secondary">Verifica la disponibilidad técnica en tu comunidad</small>
                     </div>
-                    <span class="badge py-2 px-3 rounded-pill text-success" style="background-color: #ecfdf5; border: 1px solid #a7f3d0; font-weight: 600;">
+                    <span class="text-success small fw-semibold">
                         <i class="bi bi-broadcast me-1"></i> Red Operativa
                     </span>
                 </div>
@@ -43,10 +43,7 @@
                     <!-- Grupo 1 -->
                     <div class="col-md-6 item-comunidad">
                         <div class="border rounded-3 p-3 bg-light h-100" style="border-color: var(--rc-border) !important;">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> La Cruz Pinotepa Nacional</h6>
-                                <span class="badge bg-success-subtle text-success small">Activo</span>
-                            </div>
+                            <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> La Cruz Pinotepa Nacional</h6>
                             <p class="small text-secondary mb-0">Instalación residencial y comercial disponible de 10 a 20 Mbps.</p>
                         </div>
                     </div>
@@ -54,10 +51,7 @@
                     <!-- Grupo 2 -->
                     <div class="col-md-6 item-comunidad">
                         <div class="border rounded-3 p-3 bg-light h-100" style="border-color: var(--rc-border) !important;">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> El Carrizo Pinotepa</h6>
-                                <span class="badge bg-success-subtle text-success small">Activo</span>
-                            </div>
+                            <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> El Carrizo Pinotepa</h6>
                             <p class="small text-secondary mb-0">Cobertura completa en zona de El Carrizo con soporte local.</p>
                         </div>
                     </div>
@@ -65,10 +59,7 @@
                     <!-- Grupo 3 -->
                     <div class="col-md-6 item-comunidad">
                         <div class="border rounded-3 p-3 bg-light h-100" style="border-color: var(--rc-border) !important;">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> Piedra Blanca</h6>
-                                <span class="badge bg-success-subtle text-success small">Activo</span>
-                            </div>
+                            <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> Piedra Blanca</h6>
                             <p class="small text-secondary mb-0">Enlaces estables para hogares, tienditas y estudiantes.</p>
                         </div>
                     </div>
@@ -76,10 +67,7 @@
                     <!-- Grupo 4 -->
                     <div class="col-md-6 item-comunidad">
                         <div class="border rounded-3 p-3 bg-light h-100" style="border-color: var(--rc-border) !important;">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> Cerro de la Esperanza (El Chivo)</h6>
-                                <span class="badge bg-success-subtle text-success small">Activo</span>
-                            </div>
+                            <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> Cerro de la Esperanza (El Chivo)</h6>
                             <p class="small text-secondary mb-0">Servicio de alta potencia con línea de vista optimizada.</p>
                         </div>
                     </div>
@@ -87,10 +75,7 @@
                     <!-- Grupo 5 -->
                     <div class="col-md-6 item-comunidad">
                         <div class="border rounded-3 p-3 bg-light h-100" style="border-color: var(--rc-border) !important;">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> Pocitos</h6>
-                                <span class="badge bg-success-subtle text-success small">Activo</span>
-                            </div>
+                            <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> Pocitos</h6>
                             <p class="small text-secondary mb-0">Conexión continua sin caídas para toda la comunidad.</p>
                         </div>
                     </div>
@@ -98,10 +83,7 @@
                     <!-- Grupo 6 -->
                     <div class="col-md-6 item-comunidad">
                         <div class="border rounded-3 p-3 bg-light h-100" style="border-color: var(--rc-border) !important;">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> Collantes</h6>
-                                <span class="badge bg-success-subtle text-success small">Activo</span>
-                            </div>
+                            <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> Collantes</h6>
                             <p class="small text-secondary mb-0">Cobertura amplia en Collantes para familias y negocios.</p>
                         </div>
                     </div>
@@ -109,10 +91,7 @@
                     <!-- Grupo 7 -->
                     <div class="col-md-6 item-comunidad">
                         <div class="border rounded-3 p-3 bg-light h-100" style="border-color: var(--rc-border) !important;">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> La Boquilla</h6>
-                                <span class="badge bg-success-subtle text-success small">Activo</span>
-                            </div>
+                            <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> La Boquilla</h6>
                             <p class="small text-secondary mb-0">Señal de internet estable y soporte presencial ágil.</p>
                         </div>
                     </div>
@@ -120,10 +99,7 @@
                     <!-- Grupo 8 -->
                     <div class="col-md-6 item-comunidad">
                         <div class="border rounded-3 p-3 bg-light h-100" style="border-color: var(--rc-border) !important;">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> Morelos</h6>
-                                <span class="badge bg-success-subtle text-success small">Activo</span>
-                            </div>
+                            <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> Morelos</h6>
                             <p class="small text-secondary mb-0">Acceso a paquetes de 10, 15 y 20 Mbps con módem incluido.</p>
                         </div>
                     </div>
@@ -131,10 +107,7 @@
                     <!-- Grupo 9 -->
                     <div class="col-md-6 item-comunidad">
                         <div class="border rounded-3 p-3 bg-light h-100" style="border-color: var(--rc-border) !important;">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> San Juan Colorado</h6>
-                                <span class="badge bg-success-subtle text-success small">Activo</span>
-                            </div>
+                            <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> San Juan Colorado</h6>
                             <p class="small text-secondary mb-0">Presencia técnica y atención rápida para nuevas contrataciones.</p>
                         </div>
                     </div>

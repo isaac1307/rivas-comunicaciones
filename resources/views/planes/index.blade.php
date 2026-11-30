@@ -23,11 +23,10 @@
         @forelse ($planes as $plan)
             <div class="col-lg-4 col-md-6">
                 <div class="card card-plan h-100 p-4 d-flex flex-column">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="mb-3">
                         <span class="badge-speed">
                             <i class="bi bi-speedometer2 me-1"></i> {{ $plan->velocidad_descarga }} Mbps Simétricos
                         </span>
-                        <span class="badge bg-light text-secondary border small">Fibra FTTH</span>
                     </div>
 
                     <h3 class="fw-extrabold mb-1 text-dark fs-4">{{ $plan->nombre }}</h3>
@@ -40,9 +39,7 @@
                             <span class="display-6 fw-extrabold text-dark" style="font-variant-numeric: tabular-nums;">{{ number_format($plan->precio_mensual, 2) }}</span>
                             <span class="text-muted small ms-1">/ mes</span>
                         </div>
-                        <span class="badge text-success small mt-1" style="background-color: #ecfdf5; border: 1px solid #a7f3d0; font-weight: 600;">
-                            Sin plazo forzoso • IVA incluido
-                        </span>
+                        <span class="text-muted small d-block mt-1" style="font-size: 0.775rem;">IVA incluido • Sin plazo forzoso</span>
                     </div>
 
                     <!-- Especificaciones Técnicas -->

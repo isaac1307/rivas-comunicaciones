@@ -7,8 +7,7 @@
     <div class="row justify-content-center">
         <div class="col-lg-8">
             <div class="text-center mb-4">
-                <span class="badge bg-info-subtle text-info px-3 py-2 rounded-pill fw-bold text-uppercase">Mesa de Ayuda Digital</span>
-                <h1 class="display-6 fw-bold mt-2">Generar Ticket de Soporte</h1>
+                <h1 class="display-6 fw-bold mb-2">Generar Ticket de Soporte</h1>
                 <p class="text-muted">Reporta cualquier falla, consulta o trámite. Nuestro equipo atenderá tu solicitud con prioridad.</p>
             </div>
 

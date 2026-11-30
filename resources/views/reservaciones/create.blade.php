@@ -7,8 +7,7 @@
     <div class="row justify-content-center">
         <div class="col-lg-8">
             <div class="text-center mb-4">
-                <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill fw-bold text-uppercase">Solicitud en Línea</span>
-                <h1 class="display-6 fw-bold mt-2">Agendar Instalación o Visita Técnica</h1>
+                <h1 class="display-6 fw-bold mb-2">Agendar Instalación o Visita Técnica</h1>
                 <p class="text-muted">Completa este formulario para apartar tu fecha de instalación. Te asignaremos un folio único de seguimiento.</p>
             </div>
 

@@ -155,7 +155,6 @@
                             <i class="bi bi-search text-primary fs-5"></i>
                             <h5 class="fw-bold text-white mb-0 fs-6">Centro de Consulta Digital</h5>
                         </div>
-                        <span class="badge rounded-pill bg-primary bg-opacity-25 text-info border border-info border-opacity-25 small" style="font-size: 0.7rem;">Autoservicio</span>
                     </div>
 
                     <!-- Buscador de Folio -->
@@ -185,35 +184,9 @@
                             <span class="text-white small fw-semibold">Comunidades con red activa:</span>
                             <a href="{{ route('cobertura') }}" class="text-info small text-decoration-none">Ver mapa <i class="bi bi-arrow-right"></i></a>
                         </div>
-                        <div class="d-flex flex-wrap gap-1_5" style="gap: 6px;">
-                            <span class="badge py-1 px-2 text-white" style="background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); font-weight: 500; font-size: 0.75rem;">
-                                <i class="bi bi-check2 text-success me-1"></i> La Cruz
-                            </span>
-                            <span class="badge py-1 px-2 text-white" style="background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); font-weight: 500; font-size: 0.75rem;">
-                                <i class="bi bi-check2 text-success me-1"></i> El Carrizo
-                            </span>
-                            <span class="badge py-1 px-2 text-white" style="background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); font-weight: 500; font-size: 0.75rem;">
-                                <i class="bi bi-check2 text-success me-1"></i> Piedra Blanca
-                            </span>
-                            <span class="badge py-1 px-2 text-white" style="background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); font-weight: 500; font-size: 0.75rem;">
-                                <i class="bi bi-check2 text-success me-1"></i> El Chivo
-                            </span>
-                            <span class="badge py-1 px-2 text-white" style="background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); font-weight: 500; font-size: 0.75rem;">
-                                <i class="bi bi-check2 text-success me-1"></i> Pocitos
-                            </span>
-                            <span class="badge py-1 px-2 text-white" style="background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); font-weight: 500; font-size: 0.75rem;">
-                                <i class="bi bi-check2 text-success me-1"></i> Collantes
-                            </span>
-                            <span class="badge py-1 px-2 text-white" style="background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); font-weight: 500; font-size: 0.75rem;">
-                                <i class="bi bi-check2 text-success me-1"></i> La Boquilla
-                            </span>
-                            <span class="badge py-1 px-2 text-white" style="background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); font-weight: 500; font-size: 0.75rem;">
-                                <i class="bi bi-check2 text-success me-1"></i> Morelos
-                            </span>
-                            <span class="badge py-1 px-2 text-white" style="background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); font-weight: 500; font-size: 0.75rem;">
-                                <i class="bi bi-check2 text-success me-1"></i> San Juan Colorado
-                            </span>
-                        </div>
+                        <p class="text-light small mb-0 opacity-90" style="font-size: 0.8125rem; line-height: 1.6;">
+                            La Cruz • El Carrizo • Piedra Blanca • El Chivo • Pocitos • Collantes • La Boquilla • Morelos • San Juan Colorado
+                        </p>
                     </div>
 
                     <!-- Enlace a Asesor Humano -->
@@ -309,11 +282,10 @@
             @forelse ($planesDestacados as $plan)
                 <div class="col-lg-4 col-md-6">
                     <div class="card card-plan h-100 p-4 d-flex flex-column">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="mb-3">
                             <span class="badge-speed">
                                 <i class="bi bi-speedometer2 me-1"></i> {{ $plan->velocidad_descarga }} Mbps Simétricos
                             </span>
-                            <span class="badge bg-light text-secondary border small">Fibra FTTH</span>
                         </div>
 
                         <h3 class="fw-extrabold text-dark mb-1 fs-4">{{ $plan->nombre }}</h3>
@@ -383,8 +355,7 @@
 <section class="py-5" style="background-color: var(--rc-bg); border-top: 1px solid var(--rc-border); border-bottom: 1px solid var(--rc-border);">
     <div class="container py-3">
         <div class="text-center mb-5">
-            <span class="badge rounded-pill bg-danger-subtle text-danger px-3 py-1_5 fw-bold text-uppercase small">Beneficios Especiales</span>
-            <h2 class="display-6 fw-extrabold text-dark tracking-tight mt-2 mb-2">Promociones Activas por Tiempo Limitado</h2>
+            <h2 class="display-6 fw-extrabold text-dark tracking-tight mb-2">Promociones Activas por Tiempo Limitado</h2>
             <p class="text-secondary mx-auto" style="max-width: 600px; font-size: 1.05rem;">Aprovecha descuentos en instalación y mensualidades para nuevas contrataciones.</p>
         </div>
 
@@ -392,22 +363,19 @@
             @foreach ($promociones as $promo)
                 <div class="col-md-4">
                     <div class="card h-100 rounded-4 overflow-hidden bg-white shadow-sm" style="border: 1px solid var(--rc-border);">
-                        <div class="p-3 text-white" style="background-color: var(--rc-dark);">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="badge bg-danger small">Promoción Especial</span>
-                                <small class="text-secondary font-monospace">Vence: {{ $promo->fecha_vencimiento->format('d/m/Y') }}</small>
-                            </div>
-                            <h5 class="fw-bold mb-0 mt-2 text-white">{{ $promo->titulo }}</h5>
+                        <div class="p-3 text-white d-flex justify-content-between align-items-center" style="background-color: var(--rc-dark);">
+                            <h5 class="fw-bold mb-0 text-white fs-6">{{ $promo->titulo }}</h5>
+                            <small class="text-secondary font-monospace" style="font-size: 0.75rem;">Vence: {{ $promo->fecha_vencimiento->format('d/m/Y') }}</small>
                         </div>
                         <div class="card-body p-4 d-flex flex-column">
                             <p class="text-secondary small mb-3" style="line-height: 1.6;">{{ $promo->descripcion }}</p>
                             
                             @if ($promo->planes->isNotEmpty())
                                 <div class="mb-4">
-                                    <span class="small fw-bold text-dark d-block mb-1">Aplica en los siguientes planes:</span>
-                                    <div class="d-flex flex-wrap gap-1">
+                                    <span class="small fw-semibold text-dark d-block mb-1">Aplica en:</span>
+                                    <div class="small text-muted">
                                         @foreach ($promo->planes as $p)
-                                            <span class="badge bg-light text-dark border">{{ $p->nombre }}</span>
+                                            <span class="me-2">• {{ $p->nombre }}</span>
                                         @endforeach
                                     </div>
                                 </div>
@@ -547,10 +515,9 @@
 <section class="py-5" style="background-color: var(--rc-bg-soft);">
     <div class="container py-4">
         <div class="text-center mb-5">
-            <span class="badge rounded-pill px-3 py-1_5 fw-bold text-uppercase small" style="background-color: #e0e7ff; color: #4338ca;">Opiniones Reales</span>
-            <h2 class="display-6 fw-extrabold text-dark tracking-tight mt-2 mb-2">Lo que dicen las familias y negocios de la región</h2>
+            <h2 class="display-6 fw-extrabold text-dark tracking-tight mb-2">Lo que dicen las familias y negocios de la región</h2>
             <p class="text-secondary mx-auto" style="max-width: 620px; font-size: 1.05rem;">
-                Conoce las experiencias de quienes ya disfrutan de conexión estable en sus comunidades.
+                Experiencias de quienes ya cuentan con fibra óptica en sus comunidades.
             </p>
         </div>
 
@@ -558,17 +525,12 @@
             <!-- Testimonio 1 -->
             <div class="col-lg-4 col-md-6">
                 <div class="card h-100 p-4 rounded-4 bg-white shadow-sm border-0 d-flex flex-column" style="border: 1px solid rgba(226, 232, 240, 0.85) !important;">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <div class="text-warning small">
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                        </div>
-                        <span class="badge rounded-pill px-2_5 py-1 small fw-semibold" style="background-color: #eff6ff; color: #1d4ed8; font-size: 0.75rem;">
-                            <i class="bi bi-house-door-fill me-1"></i> Hogar & Tareas
-                        </span>
+                    <div class="text-warning small mb-3">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
                     </div>
                     <p class="text-secondary small mb-4 flex-grow-1" style="font-size: 0.95rem; line-height: 1.7;">
                         "En La Cruz necesitábamos un internet que no se cayera cada vez que llueve o hace viento. Con el plan de 15 Megas mis hijos hacen sus tareas en línea y vemos películas sin que se quede cargando."
@@ -588,17 +550,12 @@
             <!-- Testimonio 2 -->
             <div class="col-lg-4 col-md-6">
                 <div class="card h-100 p-4 rounded-4 bg-white shadow-sm border-0 d-flex flex-column" style="border: 1px solid rgba(226, 232, 240, 0.85) !important;">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <div class="text-warning small">
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                        </div>
-                        <span class="badge rounded-pill px-2_5 py-1 small fw-semibold" style="background-color: #ecfdf5; color: #059669; font-size: 0.75rem;">
-                            <i class="bi bi-controller me-1"></i> Conexión Rápida
-                        </span>
+                    <div class="text-warning small mb-3">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
                     </div>
                     <p class="text-secondary small mb-4 flex-grow-1" style="font-size: 0.95rem; line-height: 1.7;">
                         "Contratamos el plan de 20 Megas aquí en Collantes y la velocidad llega completa. Los videos en YouTube y las videollamadas con familiares fuera del pueblo abren al instante."
@@ -618,17 +575,12 @@
             <!-- Testimonio 3 -->
             <div class="col-lg-4 col-md-6">
                 <div class="card h-100 p-4 rounded-4 bg-white shadow-sm border-0 d-flex flex-column" style="border: 1px solid rgba(226, 232, 240, 0.85) !important;">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <div class="text-warning small">
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                            <i class="bi bi-star-fill"></i>
-                        </div>
-                        <span class="badge rounded-pill px-2_5 py-1 small fw-semibold" style="background-color: #fffbeb; color: #b45309; font-size: 0.75rem;">
-                            <i class="bi bi-shop me-1"></i> Comercio Local
-                        </span>
+                    <div class="text-warning small mb-3">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
                     </div>
                     <p class="text-secondary small mb-4 flex-grow-1" style="font-size: 0.95rem; line-height: 1.7;">
                         "Para nuestro negocio en San Juan Colorado es indispensable tener internet constante para pagos y comunicación. Excelente servicio técnico y precio justo sin plazos forzosos."
@@ -665,24 +617,24 @@
             <div class="col-md-4 col-6">
                 <div class="rounded-4 overflow-hidden position-relative shadow-sm" style="height: 220px; border: 1px solid rgba(226, 232, 240, 0.9);">
                     <img src="/img/trabajos/1.webp" alt="Tendido de fibra óptica" class="w-100 h-100 object-fit-cover">
-                    <div class="position-absolute bottom-0 start-0 end-0 p-2 text-white" style="background: linear-gradient(0deg, rgba(10,17,40,0.85) 0%, transparent 100%); font-size: 0.775rem;">
-                        <span class="badge bg-primary text-white me-1">Tendido</span> Infraestructura en postes
+                    <div class="position-absolute bottom-0 start-0 end-0 p-3 text-white" style="background: linear-gradient(0deg, rgba(10,17,40,0.85) 0%, transparent 100%);">
+                        <span class="small fw-medium">Infraestructura en postes</span>
                     </div>
                 </div>
             </div>
             <div class="col-md-4 col-6">
                 <div class="rounded-4 overflow-hidden position-relative shadow-sm" style="height: 220px; border: 1px solid rgba(226, 232, 240, 0.9);">
                     <img src="/img/trabajos/2.webp" alt="Instalación técnica en poste" class="w-100 h-100 object-fit-cover">
-                    <div class="position-absolute bottom-0 start-0 end-0 p-2 text-white" style="background: linear-gradient(0deg, rgba(10,17,40,0.85) 0%, transparent 100%); font-size: 0.775rem;">
-                        <span class="badge bg-success text-white me-1">Cuadrilla</span> Instalación domiciliaria
+                    <div class="position-absolute bottom-0 start-0 end-0 p-3 text-white" style="background: linear-gradient(0deg, rgba(10,17,40,0.85) 0%, transparent 100%);">
+                        <span class="small fw-medium">Instalación domiciliaria</span>
                     </div>
                 </div>
             </div>
             <div class="col-md-4 col-12">
                 <div class="rounded-4 overflow-hidden position-relative shadow-sm" style="height: 220px; border: 1px solid rgba(226, 232, 240, 0.9);">
                     <img src="/img/trabajos/3.webp" alt="Equipo de telecomunicaciones" class="w-100 h-100 object-fit-cover">
-                    <div class="position-absolute bottom-0 start-0 end-0 p-2 text-white" style="background: linear-gradient(0deg, rgba(10,17,40,0.85) 0%, transparent 100%); font-size: 0.775rem;">
-                        <span class="badge bg-info text-dark me-1">Empalme</span> Fibra óptica por fusión
+                    <div class="position-absolute bottom-0 start-0 end-0 p-3 text-white" style="background: linear-gradient(0deg, rgba(10,17,40,0.85) 0%, transparent 100%);">
+                        <span class="small fw-medium">Fibra óptica por fusión</span>
                     </div>
                 </div>
             </div>
@@ -695,19 +647,6 @@
     <div class="container py-4 text-center position-relative" style="z-index: 2;">
         <div class="row justify-content-center">
             <div class="col-lg-9">
-                <!-- Badges de Sellos de Calidad -->
-                <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
-                    <span class="badge py-2 px-3 rounded-pill text-white fw-semibold" style="background-color: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.4);">
-                        <i class="bi bi-shield-fill-check text-success me-1"></i> Velocidad Garantizada
-                    </span>
-                    <span class="badge py-2 px-3 rounded-pill text-white fw-semibold" style="background-color: rgba(59, 130, 246, 0.18); border: 1px solid rgba(59, 130, 246, 0.4);">
-                        <i class="bi bi-unlock-fill text-info me-1"></i> 0 Plazos Forzosos
-                    </span>
-                    <span class="badge py-2 px-3 rounded-pill text-white fw-semibold" style="background-color: rgba(245, 158, 11, 0.18); border: 1px solid rgba(245, 158, 11, 0.4);">
-                        <i class="bi bi-clock-history text-warning me-1"></i> Instalación en 24-48 hrs
-                    </span>
-                </div>
-
                 <h2 class="display-5 fw-extrabold text-white tracking-tight mb-3" style="text-shadow: 0 2px 10px rgba(0,0,0,0.5);">
                     Conéctate hoy con internet confiable en tu comunidad
                 </h2>
