@@ -3,15 +3,20 @@
 @section('title', 'Levantar Ticket de Soporte Técnico')
 
 @section('content')
+<section class="rivas-page-header-light">
+    <div class="container">
+        <span class="rivas-kicker mb-2">Soporte Técnico</span>
+        <h1 class="rivas-h1 mb-3">Generar Ticket de Soporte</h1>
+        <p class="text-slate mb-0" style="max-width: 640px;">
+            Reporta cualquier falla, consulta o trámite. Nuestro equipo atenderá tu solicitud con prioridad.
+        </p>
+    </div>
+</section>
+
 <div class="container py-5">
     <div class="row justify-content-center">
         <div class="col-lg-8">
-            <div class="text-center mb-4">
-                <h1 class="display-6 fw-bold mb-2">Generar Ticket de Soporte</h1>
-                <p class="text-muted">Reporta cualquier falla, consulta o trámite. Nuestro equipo atenderá tu solicitud con prioridad.</p>
-            </div>
-
-            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
+            <div class="rivas-surface p-4 p-md-5">
                 <form action="{{ route('tickets.store') }}" method="POST">
                     @csrf
 

@@ -56,18 +56,20 @@
 @endpush
 
 @section('content')
+<section class="rivas-page-header-light">
+    <div class="container">
+        <span class="rivas-kicker mb-2">Contratación en Línea</span>
+        <h1 class="rivas-h1 mb-3">Solicitar Instalación de Fibra Óptica</h1>
+        <p class="text-slate mb-0" style="max-width: 640px;">
+            Elige tu plan y dinos dónde deseas la conexión. Generaremos tu folio único para programar la visita técnica a tu domicilio.
+        </p>
+    </div>
+</section>
+
 <div class="container py-5">
     <div class="row justify-content-center">
         <div class="col-lg-10 col-xl-9">
-            <!-- Encabezado de la Página -->
-            <div class="text-center mb-5">
-                <h1 class="display-6 fw-extrabold text-dark tracking-tight mb-2">Solicitar Instalación de Fibra Óptica</h1>
-                <p class="text-secondary mx-auto mb-0" style="max-width: 640px; font-size: 1.05rem;">
-                    Elige tu plan y dinos dónde deseas la conexión. Generaremos tu folio único para programar la visita técnica a tu domicilio.
-                </p>
-            </div>
-
-            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white" style="border: 1px solid var(--rc-border) !important;">
+            <div class="rivas-surface p-4 p-md-5">
                 <form action="{{ route('reservaciones.store') }}" method="POST" id="formReservacion">
                     @csrf
 

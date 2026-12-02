@@ -3,20 +3,22 @@
 @section('title', 'Contacto y Atención al Cliente')
 
 @section('content')
-<div class="container py-5">
-    <div class="text-center mb-5">
-        <h1 class="display-5 fw-bold mb-2">Centro de Contacto & Atención</h1>
-        <p class="lead text-muted mx-auto" style="max-width: 650px;">
+<section class="rivas-page-header-light">
+    <div class="container">
+        <span class="rivas-kicker mb-2">Atención al Cliente</span>
+        <h1 class="rivas-h1 mb-3">Centro de Contacto & Atención</h1>
+        <p class="text-slate mb-0" style="max-width: 650px;">
             ¿Tienes dudas sobre nuestros servicios, facturación o deseas contratar? Envíanos un mensaje o comunícate por nuestras líneas directas.
         </p>
     </div>
+</section>
 
+<div class="container py-5">
     <div class="row g-5">
         <!-- Formulario -->
         <div class="col-lg-7">
-            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
-                <div class="card-body">
-                    <h4 class="fw-bold mb-4 text-primary"><i class="bi bi-chat-left-dots-fill me-2"></i> Envíanos un Mensaje</h4>
+            <div class="rivas-surface p-4 p-md-5">
+                <h3 class="rivas-h3 mb-4"><i class="bi bi-chat-left-dots me-2 text-primary"></i>Envíanos un Mensaje</h3>
 
                     <form action="{{ route('contacto.store') }}" method="POST">
                         @csrf
@@ -69,35 +71,34 @@
                             </div>
                         </div>
                     </form>
-                </div>
             </div>
         </div>
 
         <!-- Información de Sucursal y Teléfonos -->
         <div class="col-lg-5">
-            <div class="card border-0 shadow-sm rounded-4 p-4 bg-light mb-4">
-                <h5 class="fw-bold mb-3 text-dark"><i class="bi bi-building-fill text-primary me-2"></i> Oficina Central</h5>
-                <p class="text-muted small mb-3">
+            <div class="rivas-surface p-4 mb-4">
+                <h5 class="fw-semibold mb-3 text-dark"><i class="bi bi-building text-primary me-2"></i>Oficina Central</h5>
+                <p class="rivas-text-secondary mb-3">
                     Av. Principal s/n, Col. Centro, Pinotepa Nacional, Oaxaca, México.<br>
                     Estacionamiento para clientes disponible.
                 </p>
 
-                <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-clock-fill text-primary me-2"></i> Horario de Atención</h6>
-                <ul class="list-unstyled small text-muted mb-4">
-                    <li><strong>Lunes a Viernes:</strong> 8:00 AM - 7:00 PM</li>
-                    <li><strong>Sábados:</strong> 9:00 AM - 3:00 PM</li>
-                    <li><strong>Domingos:</strong> Guardia técnica para emergencias</li>
+                <h6 class="fw-semibold mb-2 text-dark"><i class="bi bi-clock text-primary me-2"></i>Horario de Atención</h6>
+                <ul class="list-unstyled rivas-text-secondary mb-4 d-flex flex-column gap-1">
+                    <li><strong class="text-dark">Lunes a Viernes:</strong> 8:00 AM - 7:00 PM</li>
+                    <li><strong class="text-dark">Sábados:</strong> 9:00 AM - 3:00 PM</li>
+                    <li><strong class="text-dark">Domingos:</strong> Guardia técnica para emergencias</li>
                 </ul>
 
-                <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-telephone-inbound-fill text-primary me-2"></i> Líneas Telefónicas</h6>
-                <p class="small text-muted mb-1"><strong>Atención a Clientes:</strong> (954) 123-4567</p>
-                <p class="small text-muted mb-0"><strong>Soporte Técnico 24/7:</strong> (954) 987-6543</p>
+                <h6 class="fw-semibold mb-2 text-dark"><i class="bi bi-telephone text-primary me-2"></i>Líneas Telefónicas</h6>
+                <p class="rivas-text-secondary mb-1"><strong class="text-dark">Atención a Clientes:</strong> (954) 123-4567</p>
+                <p class="rivas-text-secondary mb-0"><strong class="text-dark">Soporte Técnico 24/7:</strong> (954) 987-6543</p>
             </div>
 
-            <div class="card border-0 shadow-sm rounded-4 p-4 bg-dark text-white">
-                <h6 class="fw-bold mb-2 text-white"><i class="bi bi-tools text-warning me-2"></i> ¿Ya eres cliente y tienes fallas?</h6>
-                <p class="small text-secondary mb-3">No necesitas esperar a que respondan tu correo. Levanta un ticket de soporte digital directamente en nuestro portal para atención inmediata.</p>
-                <a href="{{ route('tickets.create') }}" class="btn btn-warning btn-sm fw-bold">
+            <div class="rivas-dark-panel p-4 text-white">
+                <h6 class="fw-semibold mb-2 text-white"><i class="bi bi-tools me-2" style="color: var(--rivas-cyan);"></i>¿Ya eres cliente y tienes fallas?</h6>
+                <p class="rivas-text-secondary mb-3" style="color: #94A3B8;">No necesitas esperar a que respondan tu correo. Levanta un ticket de soporte digital directamente en nuestro portal para atención inmediata.</p>
+                <a href="{{ route('tickets.create') }}" class="btn btn-brand-primary btn-sm">
                     <i class="bi bi-ticket-detailed me-1"></i> Generar Ticket de Soporte
                 </a>
             </div>

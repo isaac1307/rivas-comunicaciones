@@ -6,87 +6,66 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Panel Administrativo') | Rivas Comunicaciones</title>
     
+    <!-- Tipografía Principal Única: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     
     <style>
         :root {
-            --sidebar-width: 260px;
-            --admin-primary: #0284c7;
-            --admin-dark: #0f172a;
+            --sidebar-width: 264px;
+            --admin-primary: #1769FF;
+            --admin-accent: #39BDF8;
+            --admin-dark: #090D12;
+            --admin-dark-2: #111923;
+            --admin-border: #DCE3EB;
+            --rc-font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --rc-font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --rc-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
         }
-        body {
-            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            background-color: #f1f5f9;
-            color: #1e293b;
-        }
+        body { font-family: var(--rc-font-body); background-color: #F5F7FA; color: #090D12; -webkit-font-smoothing: antialiased; }
+        h1, h2, h3, h4, h5, h6 { font-family: var(--rc-font-display); letter-spacing: -0.02em; }
+        .fw-extrabold { font-weight: 700 !important; }
+        code, .font-monospace { font-family: var(--rc-font-mono) !important; }
         #sidebar {
-            width: var(--sidebar-width);
-            min-height: 100vh;
+            width: var(--sidebar-width); min-height: 100vh;
             background-color: var(--admin-dark);
-            color: #e2e8f0;
-            position: fixed;
-            top: 0;
-            left: 0;
-            z-index: 1040;
-            transition: transform 300ms var(--ease-drawer);
+            color: #CBD5E1; border-right: 1px solid #202B38;
+            position: fixed; top: 0; left: 0; z-index: 1040; transition: transform 220ms var(--ease-drawer);
         }
         #sidebar .nav-link {
-            color: #94a3b8;
-            padding: 0.75rem 1.25rem;
-            border-radius: 0.5rem;
-            margin: 0.15rem 0.75rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-weight: 500;
-            transition: color 150ms ease, background-color 150ms ease;
+            color: #94A3B8; padding: 0.68rem 1.1rem; border-radius: 6px; margin: 0.15rem 0.75rem;
+            display: flex; align-items: center; gap: 0.75rem; font-weight: 500; font-size: 0.9rem;
+            transition: color 200ms ease, background-color 200ms ease;
         }
-        #sidebar .nav-link:hover {
-            color: #ffffff;
-            background-color: rgba(255, 255, 255, 0.08);
-        }
-        #sidebar .nav-link.active {
-            color: #ffffff;
-            background-color: var(--admin-primary);
-            box-shadow: 0 4px 6px -1px rgba(2, 132, 199, 0.3);
-        }
-        #main-wrapper {
-            margin-left: var(--sidebar-width);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
+        #sidebar .nav-link:hover { color: #FFFFFF; background-color: #111923; }
+        #sidebar .nav-link.active { color: #FFFFFF; background-color: var(--admin-primary); }
+        #main-wrapper { margin-left: var(--sidebar-width); min-height: 100vh; display: flex; flex-direction: column; }
         .admin-header {
-            background-color: #ffffff;
-            border-bottom: 1px solid #e2e8f0;
-            padding: 0.75rem 1.5rem;
-            position: sticky;
-            top: 0;
-            z-index: 1020;
+            background-color: #FFFFFF; border-bottom: 1px solid var(--admin-border);
+            padding: 0.75rem 1.5rem; position: sticky; top: 0; z-index: 1020;
         }
         .stat-card {
-            border: 1px solid #e2e8f0;
-            border-radius: 0.75rem;
-            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--admin-border); border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(9, 13, 18, 0.04);
         }
+        .card { border-color: var(--admin-border); border-radius: 10px; }
+        .table thead th { font-size: 0.75rem; letter-spacing: 0.04em; font-weight: 600; }
+        .btn { font-weight: 600; border-radius: 6px; }
+        .btn-primary { background-color: #1769FF; border-color: #1769FF; }
+        .btn-primary:hover { background-color: #0F56DB; border-color: #0F56DB; }
+        .form-control:focus, .form-select:focus { border-color: var(--admin-primary); box-shadow: 0 0 0 3px rgba(23, 105, 255, 0.16); }
         @media (max-width: 991.98px) {
-            #sidebar {
-                transform: translateX(-100%);
-            }
-            #sidebar.active {
-                transform: translateX(0);
-                box-shadow: 0 0 40px rgba(15, 23, 42, 0.35);
-            }
-            #main-wrapper {
-                margin-left: 0;
-            }
+            #sidebar { transform: translateX(-100%); }
+            #sidebar.active { transform: translateX(0); box-shadow: 0 0 32px rgba(9, 13, 18, 0.45); }
+            #main-wrapper { margin-left: 0; }
         }
         @media (prefers-reduced-motion: reduce) {
-            #sidebar {
-                transition: none;
-            }
+            #sidebar { transition: none; }
         }
     </style>
     @include('partials.motion')

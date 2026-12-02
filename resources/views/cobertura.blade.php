@@ -3,142 +3,106 @@
 @section('title', 'Zonas de Cobertura - Pinotepa Nacional y Comunidades')
 
 @section('content')
-<!-- Header Cobertura -->
-<section class="py-5" style="background: linear-gradient(180deg, #0a1128 0%, #0d1838 100%); border-bottom: 1px solid rgba(255,255,255,0.06);">
-    <div class="container py-3 text-center">
-        <div class="d-inline-flex align-items-center gap-2 px-3 py-1_5 rounded-pill mb-3" style="background-color: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);">
-            <span class="status-dot"></span>
-            <span class="text-light small fw-medium" style="font-size: 0.8125rem;">Cobertura Activa en la Región • Expansión Continua</span>
+<!-- SECCIÓN OSCURA DE ALTO CONTRASTE (#090D12) -->
+<section class="py-5" style="background-color: var(--rivas-obsidian); color: #CBD5E1;">
+    <div class="container py-4">
+        <div class="row mb-5">
+            <div class="col-lg-8">
+                <div class="d-inline-flex align-items-center gap-2 mb-2">
+                    <span class="status-dot"></span>
+                    <span class="rivas-kicker-dark">Red Regional Activa · Expansión Continua</span>
+                </div>
+                <h1 class="rivas-h1 text-white mb-3">Comunidades y Zonas de Cobertura</h1>
+                <p class="mb-0" style="color: #94A3B8; max-width: 680px;">
+                    Conectamos hogares, escuelas y comercios con internet de alta velocidad y enlaces dedicados en Pinotepa Nacional, San Juan Colorado, Collantes y localidades vecinas.
+                </p>
+            </div>
         </div>
-        <h1 class="display-5 fw-extrabold text-white tracking-tight mb-2">Comunidades y Zonas de Cobertura</h1>
-        <p class="lead text-light opacity-80 mx-auto mb-0" style="max-width: 680px; font-size: 1.1rem; line-height: 1.7;">
-            Conectamos a hogares, escuelas y comercios con internet de alta velocidad y enlaces dedicados en Pinotepa Nacional, San Juan Colorado, Collantes y localidades vecinas.
-        </p>
+
+        <div class="row g-4">
+            <!-- Directorio de Localidades con Buscador Funcional -->
+            <div class="col-lg-8">
+                <div class="rivas-dark-panel p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2 pb-3" style="border-bottom: 1px solid var(--rivas-dark-surface);">
+                        <div>
+                            <h3 class="rivas-h3 text-white mb-1">Localidades con Servicio Activo</h3>
+                            <span class="rivas-text-secondary" style="color: #94A3B8;">Verifica la disponibilidad técnica en tu comunidad</span>
+                        </div>
+                        <span class="d-inline-flex align-items-center gap-2 small fw-medium" style="color: var(--rivas-green);">
+                            <span class="status-dot"></span> 9 localidades activas
+                        </span>
+                    </div>
+
+                    <!-- Buscador Rápido de Comunidad -->
+                    <div class="mb-4">
+                        <div class="input-group">
+                            <span class="input-group-text" style="background-color: var(--rivas-obsidian); border-color: var(--rivas-dark-surface); color: #94A3B8;">
+                                <i class="bi bi-search"></i>
+                            </span>
+                            <input type="text" id="filtroComunidad" class="form-control border-start-0" placeholder="Escribe tu comunidad (ej. Collantes, San Juan Colorado, La Cruz...)" onkeyup="filtrarComunidades()" style="background-color: var(--rivas-obsidian); border-color: var(--rivas-dark-surface); color: #FFFFFF;">
+                        </div>
+                    </div>
+
+                    <div class="row g-3" id="listaComunidades">
+                        @php
+                            $comunidades = [
+                                ['nombre' => 'La Cruz Pinotepa Nacional', 'desc' => 'Instalación residencial y comercial disponible de 10 a 20 Mbps.'],
+                                ['nombre' => 'El Carrizo Pinotepa', 'desc' => 'Cobertura completa en zona de El Carrizo con soporte local.'],
+                                ['nombre' => 'Piedra Blanca', 'desc' => 'Enlaces estables para hogares, tienditas y estudiantes.'],
+                                ['nombre' => 'Cerro de la Esperanza (El Chivo)', 'desc' => 'Servicio de alta potencia con línea de vista optimizada.'],
+                                ['nombre' => 'Pocitos', 'desc' => 'Conexión continua sin caídas para toda la comunidad.'],
+                                ['nombre' => 'Collantes', 'desc' => 'Cobertura amplia en Collantes para familias y negocios.'],
+                                ['nombre' => 'La Boquilla', 'desc' => 'Señal de internet estable y soporte presencial ágil.'],
+                                ['nombre' => 'Morelos', 'desc' => 'Acceso a paquetes de 10, 15 y 20 Mbps con módem incluido.'],
+                                ['nombre' => 'San Juan Colorado', 'desc' => 'Presencia técnica y atención rápida para nuevas contrataciones.'],
+                            ];
+                        @endphp
+                        @foreach ($comunidades as $com)
+                            <div class="col-md-6 item-comunidad">
+                                <div class="p-3 h-100 rounded-2" style="background-color: var(--rivas-obsidian); border: 1px solid var(--rivas-dark-surface);">
+                                    <div class="d-flex align-items-center gap-2 mb-1">
+                                        <span class="status-dot"></span>
+                                        <h6 class="fw-semibold text-white mb-0">{{ $com['nombre'] }}</h6>
+                                    </div>
+                                    <p class="rivas-text-secondary mb-0" style="color: #94A3B8;">{{ $com['desc'] }}</p>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel de Factibilidad Técnica -->
+            <div class="col-lg-4">
+                <div class="rivas-dark-panel p-4 h-100 d-flex flex-column">
+                    <div class="mb-3">
+                        <i class="bi bi-geo-alt fs-4" style="color: var(--rivas-cyan);"></i>
+                    </div>
+                    <h3 class="rivas-h3 text-white mb-2">¿Tu comunidad está cerca?</h3>
+                    <p class="rivas-text-secondary mb-4" style="color: #94A3B8; line-height: 1.7;">
+                        Continuamente instalamos nuevas torres y enlaces en la región. Envíanos tu ubicación por WhatsApp para que nuestros técnicos verifiquen la factibilidad hasta tu domicilio.
+                    </p>
+
+                    <div class="rivas-photo-frame-dark mb-4" style="height: 160px; border-radius: 8px; overflow: hidden; border: 1px solid var(--rivas-dark-surface);">
+                        <img src="/img/trabajos/1.webp" alt="Infraestructura regional de cobertura Rivas" class="w-100 h-100 object-fit-cover">
+                    </div>
+
+                    <div class="d-flex flex-column gap-2 mt-auto">
+                        <a href="{{ route('reservaciones.create') }}" class="btn btn-brand-primary w-100">
+                            Agendar Instalación <i class="bi bi-arrow-right"></i>
+                        </a>
+                        <a href="https://wa.me/529541234567?text=Hola,%20quisiera%20consultar%20si%20llega%20el%20internet%20a%20mi%20comunidad."
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn btn-brand-outline-light w-100">
+                            <i class="bi bi-whatsapp" style="color: var(--rivas-green);"></i> Consultar por WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
-
-<div class="container py-5">
-    <div class="row g-4 mb-5">
-        <div class="col-lg-8">
-            <div class="card border rounded-4 p-4 bg-white shadow-sm mb-4" style="border-color: var(--rc-border) !important;">
-                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2 pb-3 border-bottom">
-                    <div>
-                        <h4 class="fw-bold mb-1 text-dark fs-5"><i class="bi bi-geo-alt-fill text-primary me-2"></i> Localidades con Servicio Activo</h4>
-                        <small class="text-secondary">Verifica la disponibilidad técnica en tu comunidad</small>
-                    </div>
-                    <span class="text-success small fw-semibold">
-                        <i class="bi bi-broadcast me-1"></i> Red Operativa
-                    </span>
-                </div>
-
-                <!-- Buscador Rápido de Comunidad -->
-                <div class="mb-4">
-                    <div class="input-group">
-                        <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-search"></i></span>
-                        <input type="text" id="filtroComunidad" class="form-control bg-light border-start-0" placeholder="Escribe tu comunidad (ej. Collantes, San Juan Colorado, La Cruz...)" onkeyup="filtrarComunidades()">
-                    </div>
-                </div>
-
-                <div class="row g-3" id="listaComunidades">
-                    <!-- Grupo 1 -->
-                    <div class="col-md-6 item-comunidad">
-                        <div class="border rounded-3 p-3 bg-light h-100" style="border-color: var(--rc-border) !important;">
-                            <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> La Cruz Pinotepa Nacional</h6>
-                            <p class="small text-secondary mb-0">Instalación residencial y comercial disponible de 10 a 20 Mbps.</p>
-                        </div>
-                    </div>
-
-                    <!-- Grupo 2 -->
-                    <div class="col-md-6 item-comunidad">
-                        <div class="border rounded-3 p-3 bg-light h-100" style="border-color: var(--rc-border) !important;">
-                            <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> El Carrizo Pinotepa</h6>
-                            <p class="small text-secondary mb-0">Cobertura completa en zona de El Carrizo con soporte local.</p>
-                        </div>
-                    </div>
-
-                    <!-- Grupo 3 -->
-                    <div class="col-md-6 item-comunidad">
-                        <div class="border rounded-3 p-3 bg-light h-100" style="border-color: var(--rc-border) !important;">
-                            <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> Piedra Blanca</h6>
-                            <p class="small text-secondary mb-0">Enlaces estables para hogares, tienditas y estudiantes.</p>
-                        </div>
-                    </div>
-
-                    <!-- Grupo 4 -->
-                    <div class="col-md-6 item-comunidad">
-                        <div class="border rounded-3 p-3 bg-light h-100" style="border-color: var(--rc-border) !important;">
-                            <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> Cerro de la Esperanza (El Chivo)</h6>
-                            <p class="small text-secondary mb-0">Servicio de alta potencia con línea de vista optimizada.</p>
-                        </div>
-                    </div>
-
-                    <!-- Grupo 5 -->
-                    <div class="col-md-6 item-comunidad">
-                        <div class="border rounded-3 p-3 bg-light h-100" style="border-color: var(--rc-border) !important;">
-                            <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> Pocitos</h6>
-                            <p class="small text-secondary mb-0">Conexión continua sin caídas para toda la comunidad.</p>
-                        </div>
-                    </div>
-
-                    <!-- Grupo 6 -->
-                    <div class="col-md-6 item-comunidad">
-                        <div class="border rounded-3 p-3 bg-light h-100" style="border-color: var(--rc-border) !important;">
-                            <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> Collantes</h6>
-                            <p class="small text-secondary mb-0">Cobertura amplia en Collantes para familias y negocios.</p>
-                        </div>
-                    </div>
-
-                    <!-- Grupo 7 -->
-                    <div class="col-md-6 item-comunidad">
-                        <div class="border rounded-3 p-3 bg-light h-100" style="border-color: var(--rc-border) !important;">
-                            <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> La Boquilla</h6>
-                            <p class="small text-secondary mb-0">Señal de internet estable y soporte presencial ágil.</p>
-                        </div>
-                    </div>
-
-                    <!-- Grupo 8 -->
-                    <div class="col-md-6 item-comunidad">
-                        <div class="border rounded-3 p-3 bg-light h-100" style="border-color: var(--rc-border) !important;">
-                            <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> Morelos</h6>
-                            <p class="small text-secondary mb-0">Acceso a paquetes de 10, 15 y 20 Mbps con módem incluido.</p>
-                        </div>
-                    </div>
-
-                    <!-- Grupo 9 -->
-                    <div class="col-md-6 item-comunidad">
-                        <div class="border rounded-3 p-3 bg-light h-100" style="border-color: var(--rc-border) !important;">
-                            <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-check-circle-fill text-success me-2"></i> San Juan Colorado</h6>
-                            <p class="small text-secondary mb-0">Presencia técnica y atención rápida para nuevas contrataciones.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-lg-4">
-            <div class="card rounded-4 p-4 text-white shadow-sm h-100" style="background-color: var(--rc-dark); border: 1px solid rgba(255,255,255,0.08);">
-                <div class="d-flex align-items-center gap-2 mb-3">
-                    <i class="bi bi-pin-map-fill text-primary fs-4"></i>
-                    <h5 class="fw-bold text-white mb-0">¿Tu comunidad está cerca?</h5>
-                </div>
-                <p class="small text-light opacity-80 mb-4" style="line-height: 1.7;">
-                    Continuamente instalamos nuevas torres y enlaces en la región. Envíanos tu ubicación por WhatsApp para que nuestros técnicos verifiquen la línea de vista hasta tu domicilio.
-                </p>
-                <div class="d-flex flex-column gap-2 mt-auto">
-                    <a href="{{ route('reservaciones.create') }}" class="btn btn-brand-primary w-100 py-2_5 fw-semibold">
-                        <i class="bi bi-calendar-check me-1"></i> Agendar Instalación
-                    </a>
-                    <a href="https://wa.me/529541234567?text=Hola,%20quisiera%20consultar%20si%20llega%20el%20internet%20a%20mi%20comunidad." 
-                       target="_blank" 
-                       rel="noopener noreferrer" 
-                       class="btn btn-brand-outline-light w-100 py-2_5">
-                        <i class="bi bi-whatsapp text-success me-1"></i> Consultar por WhatsApp
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
 
 @push('scripts')
 <script>

@@ -4,21 +4,27 @@
 
 @push('styles')
 <style>
-    .hero-section {
+    /* =========================================================
+       HERO CINEMATOGRÁFICO OSCURO (#090D12)
+       ========================================================= */
+    .rivas-hero {
         position: relative;
-        min-height: 600px;
+        min-height: 660px;
+        background-color: var(--rivas-obsidian);
         overflow: hidden;
-        background-color: #0a1128;
+        display: flex;
+        align-items: center;
     }
+
     .hero-slider,
     .hero-slider .carousel-inner,
     .hero-slider .carousel-item {
         position: absolute !important;
-        top: 0;
-        left: 0;
+        inset: 0;
         width: 100% !important;
         height: 100% !important;
     }
+
     .hero-slider .carousel-item img {
         width: 100% !important;
         height: 100% !important;
@@ -26,35 +32,98 @@
         object-position: center !important;
         display: block !important;
     }
-    .hero-overlay {
+
+    /* Scrim monocromático limpio sin degradados multicolor */
+    .rivas-hero-scrim {
         position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(135deg, rgba(10, 17, 40, 0.65) 0%, rgba(10, 17, 40, 0.55) 50%, rgba(7, 12, 29, 0.78) 100%);
+        inset: 0;
+        background: linear-gradient(95deg, rgba(9, 13, 18, 0.92) 0%, rgba(9, 13, 18, 0.78) 52%, rgba(9, 13, 18, 0.62) 100%);
         z-index: 2;
         pointer-events: none;
     }
-    .hero-content {
+
+    .rivas-hero-content {
         position: relative;
         z-index: 3;
     }
-    .hero-glass-card {
-        background-color: rgba(16, 25, 53, 0.85) !important;
-        backdrop-filter: blur(14px) !important;
-        -webkit-backdrop-filter: blur(14px) !important;
-        border: 1px solid rgba(255, 255, 255, 0.15) !important;
+
+    /* Centro de Consulta Digital en Midnight Graphite (#111923) — sin glassmorphism */
+    .rivas-consulta-panel {
+        background-color: var(--rivas-midnight);
+        border: 1px solid var(--rivas-dark-surface);
+        border-radius: 10px;
+    }
+
+    .rivas-dark-input {
+        background-color: var(--rivas-obsidian) !important;
+        border: 1px solid var(--rivas-dark-surface) !important;
+        color: var(--rivas-white) !important;
+    }
+
+    .rivas-dark-input::placeholder {
+        color: #64748B !important;
+    }
+
+    .rivas-dark-input:focus {
+        border-color: var(--rivas-cyan) !important;
+        box-shadow: 0 0 0 3px rgba(57, 189, 248, 0.16) !important;
+    }
+
+    .hero-slider .carousel-indicators [data-bs-target] {
+        width: 24px;
+        height: 3px;
+        border: 0;
+        border-radius: 2px;
+        background-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .hero-slider .carousel-indicators .active {
+        background-color: var(--rivas-cyan);
+    }
+
+    /* Fotografía editorial asimétrica */
+    .rivas-photo-frame {
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid var(--rivas-border);
+        background-color: var(--rivas-obsidian);
+    }
+
+    .rivas-photo-frame-dark {
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid var(--rivas-dark-surface);
+        background-color: var(--rivas-midnight);
+    }
+
+    .rivas-editorial-row {
+        padding: 1.5rem 0;
+        border-bottom: 1px solid var(--rivas-border);
+    }
+
+    .rivas-editorial-row:first-child {
+        padding-top: 0;
+    }
+
+    .rivas-editorial-row:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    @media (max-width: 991.98px) {
+        .rivas-hero {
+            min-height: 580px;
+        }
     }
 </style>
 @endpush
 
 @section('content')
-<!-- Hero Section con Slider de Trabajos Reales -->
-<section class="position-relative overflow-hidden hero-section d-flex align-items-center py-5 py-lg-6">
-    <!-- Background Slider Automático -->
-    <div id="heroTrabajosCarousel" class="carousel slide carousel-fade position-absolute top-0 start-0 w-100 h-100 hero-slider" data-bs-ride="carousel" data-bs-interval="3500">
-        <!-- Indicadores -->
+<!-- =========================================================
+     HERO CINEMATOGRÁFICO + CENTRO DE CONSULTA DIGITAL
+     ========================================================= -->
+<section class="rivas-hero py-5">
+    <div id="heroTrabajosCarousel" class="carousel slide carousel-fade hero-slider" data-bs-ride="carousel" data-bs-interval="5000">
         <div class="carousel-indicators mb-3" style="z-index: 4;">
             <button type="button" data-bs-target="#heroTrabajosCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Foto 1"></button>
             <button type="button" data-bs-target="#heroTrabajosCarousel" data-bs-slide-to="1" aria-label="Foto 2"></button>
@@ -81,7 +150,6 @@
             </div>
         </div>
 
-        <!-- Controles Prev / Next -->
         <button class="carousel-control-prev" type="button" data-bs-target="#heroTrabajosCarousel" data-bs-slide="prev" style="z-index: 4; width: 4%;">
             <span class="carousel-control-prev-icon" aria-hidden="true"></span>
             <span class="visually-hidden">Anterior</span>
@@ -92,110 +160,98 @@
         </button>
     </div>
 
-    <!-- Overlay Nítido para Legibilidad Impecable -->
-    <div class="hero-overlay"></div>
+    <div class="rivas-hero-scrim"></div>
 
-    <!-- Contenido del Hero en Primer Plano -->
-    <div class="container py-4 py-lg-5 position-relative hero-content" style="z-index: 3;">
+    <div class="container py-4 py-lg-5 rivas-hero-content">
         <div class="row align-items-center g-5">
-            <div class="col-lg-7 text-center text-lg-start">
-                <!-- Badge de Estado Local -->
-                <div class="d-inline-flex align-items-center gap-2 px-3 py-1_5 rounded-pill mb-3" style="background-color: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(8px);">
+            <!-- Columna Editorial Principal -->
+            <div class="col-lg-7">
+                <div class="d-inline-flex align-items-center gap-2 mb-3">
                     <span class="status-dot"></span>
-                    <span class="text-white small fw-semibold" style="font-size: 0.8125rem;">Cobertura Activa • Pinotepa Nacional, San Juan Colorado y Comunidades</span>
+                    <span class="rivas-kicker-dark">Pinotepa Nacional · San Juan Colorado · Costa Chica</span>
                 </div>
 
-                <h1 class="display-4 fw-extrabold text-white mb-3" style="line-height: 1.15; letter-spacing: -0.03em; text-shadow: 0 2px 10px rgba(0,0,0,0.6);">
-                    Internet de alta velocidad para tu hogar y negocio.
+                <h1 class="rivas-h1 text-white mb-4">
+                    Internet de fibra óptica para tu hogar y negocio.
                 </h1>
 
-                <p class="lead mb-4 text-white" style="font-size: 1.15rem; max-width: 580px; line-height: 1.75; text-shadow: 0 2px 8px rgba(0,0,0,0.7); opacity: 0.95;">
+                <p class="mb-4" style="color: #CBD5E1; max-width: 560px; font-size: 1.0625rem; line-height: 1.7;">
                     Conexión estable y continua en Pinotepa Nacional, Collantes, San Juan Colorado y localidades vecinas. Paquetes desde $300 al mes sin plazos forzosos.
                 </p>
 
-                <!-- Botones de Acción -->
-                <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start mb-4">
-                    <a href="{{ route('reservaciones.create') }}" class="btn btn-brand-primary btn-lg px-4 py-2_5 shadow-lg">
-                        <i class="bi bi-calendar-check me-2"></i> Agendar Instalación
+                <div class="d-flex flex-wrap gap-3 mb-5">
+                    <a href="{{ route('reservaciones.create') }}" class="btn btn-brand-primary btn-lg">
+                        Agendar Instalación <i class="bi bi-arrow-right"></i>
                     </a>
-                    <a href="#planes" class="btn btn-brand-outline-light btn-lg px-4 py-2_5" style="backdrop-filter: blur(8px); background-color: rgba(255,255,255,0.1);">
-                        <i class="bi bi-arrow-down-circle me-2"></i> Ver Planes y Tarifas
+                    <a href="#planes" class="btn btn-brand-outline-light btn-lg">
+                        Ver Planes y Tarifas
                     </a>
                 </div>
 
-                <!-- Métricas Clave de Servicio -->
-                <div class="row g-3 pt-3 text-start justify-content-center justify-content-lg-start" style="border-top: 1px solid rgba(255,255,255,0.15); max-width: 580px;">
+                <!-- Métricas Clave -->
+                <div class="row g-4 pt-4" style="border-top: 1px solid var(--rivas-dark-surface); max-width: 560px;">
                     <div class="col-4">
-                        <div class="text-white fw-extrabold fs-4 mb-0" style="font-variant-numeric: tabular-nums; text-shadow: 0 1px 4px rgba(0,0,0,0.5);">Desde $300</div>
-                        <div class="text-light opacity-80 small" style="font-size: 0.775rem;">Tarifa mensual clara</div>
+                        <div class="text-white fw-bold fs-4">Desde $300</div>
+                        <div class="rivas-text-secondary" style="color: #94A3B8;">Tarifa mensual</div>
                     </div>
                     <div class="col-4">
-                        <div class="text-white fw-extrabold fs-4 mb-0" style="font-variant-numeric: tabular-nums; text-shadow: 0 1px 4px rgba(0,0,0,0.5);">24-48h</div>
-                        <div class="text-light opacity-80 small" style="font-size: 0.775rem;">Instalación técnica ágil</div>
+                        <div class="text-white fw-bold fs-4">24–48 h</div>
+                        <div class="rivas-text-secondary" style="color: #94A3B8;">Instalación técnica</div>
                     </div>
                     <div class="col-4">
-                        <div class="text-white fw-extrabold fs-4 mb-0" style="font-variant-numeric: tabular-nums; text-shadow: 0 1px 4px rgba(0,0,0,0.5);">0 Meses</div>
-                        <div class="text-light opacity-80 small" style="font-size: 0.775rem;">Sin plazos forzosos</div>
+                        <div class="text-white fw-bold fs-4">0 Meses</div>
+                        <div class="rivas-text-secondary" style="color: #94A3B8;">Sin plazo forzoso</div>
                     </div>
-                </div>
-
-                <!-- Badge fotos reales -->
-                <div class="mt-3">
-                    <span class="d-inline-flex align-items-center gap-2 text-white small px-3 py-1 rounded-pill" style="background-color: rgba(0,0,0,0.35); backdrop-filter: blur(6px); font-size: 0.75rem;">
-                        <i class="bi bi-camera-fill text-info"></i> Fotografías reales de nuestras cuadrillas e infraestructura en la región
-                    </span>
                 </div>
             </div>
 
-            <!-- Columna Derecha: Tarjeta de Autoservicio y Zonas Glassmorphism -->
+            <!-- Centro de Consulta Digital (100% funcional, integrado en Midnight Graphite) -->
             <div class="col-lg-5">
-                <div class="p-4 rounded-4 shadow-lg hero-glass-card">
-                    <div class="d-flex align-items-center justify-content-between pb-3 mb-3" style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                <div class="rivas-consulta-panel p-4">
+                    <div class="d-flex align-items-center justify-content-between pb-3 mb-3" style="border-bottom: 1px solid var(--rivas-dark-surface);">
                         <div class="d-flex align-items-center gap-2">
-                            <i class="bi bi-search text-primary fs-5"></i>
-                            <h5 class="fw-bold text-white mb-0 fs-6">Centro de Consulta Digital</h5>
+                            <i class="bi bi-search" style="color: var(--rivas-cyan);"></i>
+                            <h5 class="fw-semibold text-white mb-0 fs-6">Centro de Consulta Digital</h5>
                         </div>
+                        <span class="status-dot" title="Servicio activo"></span>
                     </div>
 
-                    <!-- Buscador de Folio -->
                     <div class="mb-4">
-                        <label for="heroFolio" class="form-label text-light small fw-medium mb-1">
+                        <label for="heroFolio" class="form-label text-white mb-1">
                             ¿Ya tienes una solicitud o ticket en curso?
                         </label>
-                        <p class="text-secondary small mb-2" style="font-size: 0.8rem; color: #cbd5e1 !important;">
+                        <p class="rivas-text-secondary mb-3" style="color: #94A3B8;">
                             Ingresa tu folio asignado (<span class="text-white font-monospace">RES-</span> o <span class="text-white font-monospace">TKT-</span>):
                         </p>
                         <form onsubmit="event.preventDefault(); const f = document.getElementById('heroFolio').value.trim(); if(f.startsWith('RES-')) { window.location.href='/reservaciones/'+f; } else if(f.startsWith('TKT-')) { window.location.href='/soporte/ticket/'+f; } else if(f) { window.location.href='/reservaciones/'+f; }">
                             <div class="input-group">
-                                <span class="input-group-text border-0 text-secondary" style="background-color: rgba(255,255,255,0.1);">
-                                    <i class="bi bi-upc-scan text-white-50"></i>
-                                </span>
-                                <input type="text" class="form-control text-white border-0" id="heroFolio" placeholder="Ej. RES-20261011-XXXX" required style="background-color: rgba(255,255,255,0.1); font-size: 0.875rem;">
-                                <button type="submit" class="btn btn-brand-primary px-3 fw-semibold" style="font-size: 0.875rem;">
+                                <input type="text" class="form-control rivas-dark-input" id="heroFolio" placeholder="Ej. RES-20261011-XXXX" required>
+                                <button type="submit" class="btn btn-brand-primary px-3">
                                     Consultar
                                 </button>
                             </div>
                         </form>
                     </div>
 
-                    <!-- Factibilidad de Zonas Reales -->
-                    <div class="pt-3" style="border-top: 1px solid rgba(255,255,255,0.1);">
+                    <div class="pt-3" style="border-top: 1px solid var(--rivas-dark-surface);">
                         <div class="d-flex justify-content-between align-items-center mb-2">
-                            <span class="text-white small fw-semibold">Comunidades con red activa:</span>
-                            <a href="{{ route('cobertura') }}" class="text-info small text-decoration-none">Ver mapa <i class="bi bi-arrow-right"></i></a>
+                            <span class="text-white fw-semibold" style="font-size: 0.875rem;">Comunidades con red activa</span>
+                            <a href="{{ route('cobertura') }}" class="text-decoration-none fw-medium" style="color: var(--rivas-cyan); font-size: 0.875rem;">
+                                Ver cobertura <i class="bi bi-arrow-right"></i>
+                            </a>
                         </div>
-                        <p class="text-light small mb-0 opacity-90" style="font-size: 0.8125rem; line-height: 1.6;">
-                            La Cruz • El Carrizo • Piedra Blanca • El Chivo • Pocitos • Collantes • La Boquilla • Morelos • San Juan Colorado
+                        <p class="rivas-text-secondary mb-0" style="color: #94A3B8; line-height: 1.6;">
+                            La Cruz · El Carrizo · Piedra Blanca · El Chivo · Pocitos · Collantes · La Boquilla · Morelos · San Juan Colorado
                         </p>
                     </div>
 
-                    <!-- Enlace a Asesor Humano -->
-                    <div class="mt-3 pt-3 text-center" style="border-top: 1px solid rgba(255,255,255,0.1);">
-                        <a href="https://wa.me/529541234567?text=Hola,%20quisiera%20saber%20si%20tienen%20cobertura%20en%20mi%20comunidad." 
-                           target="_blank" 
+                    <div class="mt-3 pt-3" style="border-top: 1px solid var(--rivas-dark-surface);">
+                        <a href="https://wa.me/529541234567?text=Hola,%20quisiera%20saber%20si%20tienen%20cobertura%20en%20mi%20comunidad."
+                           target="_blank"
                            rel="noopener noreferrer"
-                           class="text-decoration-none text-light small d-inline-flex align-items-center gap-1">
-                            <i class="bi bi-whatsapp text-success"></i> ¿Dudas sobre tu comunidad? Pregunta en WhatsApp
+                           class="text-decoration-none d-inline-flex align-items-center gap-2" style="color: #CBD5E1; font-size: 0.875rem;">
+                            <i class="bi bi-whatsapp" style="color: var(--rivas-green);"></i>
+                            ¿Dudas sobre tu comunidad? Pregunta por WhatsApp
                         </a>
                     </div>
                 </div>
@@ -204,227 +260,220 @@
     </div>
 </section>
 
-<!-- Ventajas Reales: Enfoque claro, sin tecnicismos inflados -->
-<section class="py-5" style="background-color: var(--rc-bg); border-bottom: 1px solid var(--rc-border);">
-    <div class="container py-4">
-        <div class="text-center mb-5">
-            <span class="text-primary fw-bold text-uppercase small" style="letter-spacing: 0.05em;">Infraestructura de Grado Telecom</span>
-            <h2 class="display-6 fw-extrabold text-dark tracking-tight mt-1 mb-2">Por qué la fibra óptica simétrica marca la diferencia</h2>
-            <p class="text-secondary mx-auto" style="max-width: 620px; font-size: 1.05rem;">
-                No todas las conexiones son iguales. Conoce la ventaja técnica de contar con un enlace de fibra dedicado hasta tu sala.
-            </p>
+<!-- =========================================================
+     SERVICIOS E INFRAESTRUCTURA — DISEÑO EDITORIAL ASIMÉTRICO
+     (Sin cuatro tarjetas idénticas)
+     ========================================================= -->
+<section class="py-5 bg-white" style="border-bottom: 1px solid var(--rivas-border);">
+    <div class="container py-5">
+        <div class="row mb-5">
+            <div class="col-lg-8">
+                <span class="rivas-kicker mb-2">Infraestructura de Telecomunicaciones</span>
+                <h2 class="rivas-h2 mb-3">Fibra óptica dedicada instalada y operada en la región.</h2>
+                <p class="text-slate mb-0" style="max-width: 620px;">
+                    Diseñamos, tendemos y mantenemos nuestra propia red de fibra óptica hasta tu domicilio para ofrecer estabilidad constante en hogares y negocios.
+                </p>
+            </div>
         </div>
 
-        <div class="row g-4">
-            <div class="col-lg-3 col-md-6">
-                <div class="p-4 rounded-4 h-100 bg-white shadow-sm" style="border: 1px solid rgba(226, 232, 240, 0.85); transition: transform 200ms ease, box-shadow 200ms ease;">
-                    <div class="d-inline-flex align-items-center justify-content-center p-3 rounded-3 mb-3" style="background-color: #eff6ff; color: #1d4ed8; font-size: 1.4rem;">
-                        <i class="bi bi-arrow-down-up"></i>
+        <!-- Bloque Asimétrico 1: Foto grande izquierda + Editorial derecha -->
+        <div class="row align-items-center g-5 mb-5">
+            <div class="col-lg-7">
+                <div class="rivas-photo-frame">
+                    <img src="/img/trabajos/2.webp" alt="Instalación técnica de fibra óptica en campo" class="w-100 object-fit-cover" style="height: 400px;">
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="rivas-editorial-row">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <i class="bi bi-arrow-down-up text-primary fs-5"></i>
+                        <h3 class="rivas-h3 mb-0">Velocidad 1:1 Simétrica</h3>
                     </div>
-                    <h5 class="fw-bold text-dark mb-2">Velocidad 1:1 Simétrica</h5>
-                    <p class="text-secondary small mb-0" style="line-height: 1.65;">
-                        Descarga y sube archivos exactamente a la misma velocidad. Tus transmisiones en vivo y videollamadas nunca más se congelarán mientras otros navegan.
+                    <p class="rivas-text-secondary mb-0">
+                        Descarga y sube archivos a la misma velocidad. Videollamadas, clases en línea, respaldos en la nube y transmisiones fluidas incluso con varios dispositivos conectados.
+                    </p>
+                </div>
+
+                <div class="rivas-editorial-row">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <i class="bi bi-cloud-lightning text-primary fs-5"></i>
+                        <h3 class="rivas-h3 mb-0">Estabilidad ante el Clima</h3>
+                    </div>
+                    <p class="rivas-text-secondary mb-0">
+                        La fibra óptica transmite pulsos de luz, no electricidad. Reduce drásticamente interferencias electromagnéticas y cortes durante tormentas en la costa.
                     </p>
                 </div>
             </div>
+        </div>
 
-            <div class="col-lg-3 col-md-6">
-                <div class="p-4 rounded-4 h-100 bg-white shadow-sm" style="border: 1px solid rgba(226, 232, 240, 0.85); transition: transform 200ms ease, box-shadow 200ms ease;">
-                    <div class="d-inline-flex align-items-center justify-content-center p-3 rounded-3 mb-3" style="background-color: #ecfdf5; color: #059669; font-size: 1.4rem;">
-                        <i class="bi bi-cloud-lightning"></i>
+        <!-- Bloque Asimétrico 2: Editorial izquierda + Foto de infraestructura derecha -->
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5 order-2 order-lg-1">
+                <div class="rivas-editorial-row">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <i class="bi bi-router text-primary fs-5"></i>
+                        <h3 class="rivas-h3 mb-0">WiFi Doble Banda Gigabit</h3>
                     </div>
-                    <h5 class="fw-bold text-dark mb-2">Inmune al Clima</h5>
-                    <p class="text-secondary small mb-0" style="line-height: 1.65;">
-                        La fibra óptica transmite pulsos de luz, no electricidad. No sufre de interferencias electromagnéticas ni caídas de señal durante tormentas o lluvias en la costa.
+                    <p class="rivas-text-secondary mb-0">
+                        Módem de doble banda (2.4 y 5 GHz) incluido en tu servicio. Nuestro técnico lo deja instalado, configurado y probado directamente en tu domicilio.
+                    </p>
+                </div>
+
+                <div class="rivas-editorial-row">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <i class="bi bi-headset text-primary fs-5"></i>
+                        <h3 class="rivas-h3 mb-0">Soporte Técnico Local</h3>
+                    </div>
+                    <p class="rivas-text-secondary mb-0">
+                        Cuadrillas presenciales en la región y atención directa vía WhatsApp o portal de tickets, sin esperas en conmutadores automatizados.
                     </p>
                 </div>
             </div>
-
-            <div class="col-lg-3 col-md-6">
-                <div class="p-4 rounded-4 h-100 bg-white shadow-sm" style="border: 1px solid rgba(226, 232, 240, 0.85); transition: transform 200ms ease, box-shadow 200ms ease;">
-                    <div class="d-inline-flex align-items-center justify-content-center p-3 rounded-3 mb-3" style="background-color: #f8fafc; color: #0f172a; font-size: 1.4rem; border: 1px solid #e2e8f0;">
-                        <i class="bi bi-router"></i>
-                    </div>
-                    <h5 class="fw-bold text-dark mb-2">WiFi Doble Banda Gigabit</h5>
-                    <p class="text-secondary small mb-0" style="line-height: 1.65;">
-                        Equipo de última generación (2.4 & 5 GHz) incluido en tu contrato. El técnico lo deja perfectamente configurado y optimizado en tu domicilio.
-                    </p>
-                </div>
-            </div>
-
-            <div class="col-lg-3 col-md-6">
-                <div class="p-4 rounded-4 h-100 bg-white shadow-sm" style="border: 1px solid rgba(226, 232, 240, 0.85); transition: transform 200ms ease, box-shadow 200ms ease;">
-                    <div class="d-inline-flex align-items-center justify-content-center p-3 rounded-3 mb-3" style="background-color: #fef3c7; color: #d97706; font-size: 1.4rem;">
-                        <i class="bi bi-people-fill"></i>
-                    </div>
-                    <h5 class="fw-bold text-dark mb-2">Soporte Técnico Cercano</h5>
-                    <p class="text-secondary small mb-0" style="line-height: 1.65;">
-                        Equipo humano local que atiende reportes de inmediato vía WhatsApp y cuadrillas técnicas presenciales. Sin esperas interminables de conmutador.
-                    </p>
+            <div class="col-lg-7 order-1 order-lg-2">
+                <div class="rivas-photo-frame">
+                    <img src="/img/trabajos/4.webp" alt="Infraestructura y equipos de telecomunicaciones Rivas" class="w-100 object-fit-cover" style="height: 380px;">
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Catálogo de Planes Destacados -->
-<section id="planes" class="py-5" style="background-color: var(--rc-bg-soft);">
-    <div class="container py-4">
-        <div class="text-center mb-5">
-            <span class="text-primary fw-bold text-uppercase small" style="letter-spacing: 0.05em;">Tarifas Transparentes</span>
-            <h2 class="display-6 fw-extrabold text-dark tracking-tight mt-1 mb-2">Planes diseñados para cada necesidad</h2>
-            <p class="text-secondary mx-auto" style="max-width: 620px; font-size: 1.05rem;">
-                Precios claros en Pesos Mexicanos (MXN) con IVA incluido. Sin sorpresas al final del mes ni contratos forzosos.
-            </p>
+<!-- =========================================================
+     PLANES DE INTERNET — FONDO CLARO, PRECIOS GRANDES
+     ========================================================= -->
+<section id="planes" class="py-5" style="background-color: var(--rivas-arctic);">
+    <div class="container py-5">
+        <div class="row align-items-end mb-5 g-3">
+            <div class="col-lg-7">
+                <span class="rivas-kicker mb-2">Tarifas Transparentes</span>
+                <h2 class="rivas-h2 mb-2">Planes diseñados para cada necesidad</h2>
+                <p class="text-slate mb-0">
+                    Precios finales en Pesos Mexicanos (MXN) con IVA incluido. Sin contratos forzosos.
+                </p>
+            </div>
+            <div class="col-lg-5 text-lg-end">
+                <a href="{{ route('planes.index') }}" class="btn btn-outline-primary">
+                    Ver tabla comparativa completa <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
         </div>
 
-        <div class="row g-4 justify-content-center">
+        <div class="row g-4 justify-content-center align-items-stretch">
             @forelse ($planesDestacados as $plan)
                 @php
                     $is10 = $plan->velocidad_descarga == 10;
                     $is20 = $plan->velocidad_descarga == 20;
-                    $is15 = !$is10 && !$is20;
-
-                    if ($is10) {
-                        $cardClass = 'card-plan-emerald';
-                        $speedBadgeStyle = 'background-color: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;';
-                        $priceBg = 'linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%)';
-                        $priceBorder = '#bbf7d0';
-                        $priceColor = '#065f46';
-                        $checkColor = '#10b981';
-                        $btnClass = 'btn-theme-emerald';
-                    } elseif ($is20) {
-                        $cardClass = 'card-plan-purple';
-                        $speedBadgeStyle = 'background-color: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe;';
-                        $priceBg = 'linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%)';
-                        $priceBorder = '#ddd6fe';
-                        $priceColor = '#5b21b6';
-                        $checkColor = '#8b5cf6';
-                        $btnClass = 'btn-theme-purple';
-                    } else {
-                        $cardClass = 'card-plan-blue';
-                        $speedBadgeStyle = 'background-color: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;';
-                        $priceBg = 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)';
-                        $priceBorder = '#bfdbfe';
-                        $priceColor = '#1e40af';
-                        $checkColor = '#2563eb';
-                        $btnClass = 'btn-brand-primary';
-                    }
+                    $isFeatured = !$is10 && !$is20;
                 @endphp
                 <div class="col-lg-4 col-md-6">
-                    <div class="card card-plan {{ $cardClass }} h-100 p-4 d-flex flex-column position-relative">
-                        @if ($is15)
-                            <div class="position-absolute top-0 start-50 translate-middle">
-                                <span class="badge rounded-pill px-3 py-1 text-white shadow-sm fw-semibold" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); font-size: 0.75rem; letter-spacing: 0.02em;">
-                                    <i class="bi bi-star-fill text-warning me-1"></i> Más Popular
-                                </span>
-                            </div>
-                        @endif
-
-                        <div class="mb-3 mt-1">
-                            <span class="badge-speed" style="{{ $speedBadgeStyle }}">
-                                <i class="bi bi-speedometer2 me-1"></i> {{ $plan->velocidad_descarga }} Mbps Simétricos
+                    <div class="rivas-plan-card {{ $isFeatured ? 'rivas-plan-featured' : '' }} h-100 p-4 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="fw-semibold" style="font-size: 0.875rem; color: var(--rivas-blue);">
+                                {{ $plan->velocidad_descarga }} Mbps Simétricos
                             </span>
+                            @if ($isFeatured)
+                                <span class="badge px-2 py-1 fw-semibold" style="background-color: #EAF2FF; color: var(--rivas-blue); font-size: 0.75rem;">
+                                    Más Popular
+                                </span>
+                            @endif
                         </div>
 
-                        <h3 class="fw-extrabold text-dark mb-1 fs-4">{{ $plan->nombre }}</h3>
-                        <p class="text-muted small mb-3" style="min-height: 42px;">{{ $plan->descripcion ?: 'Conexión simétrica dedicada de fibra óptica de alta velocidad.' }}</p>
-                        
-                        <!-- Precio Mensual con Color Vibrante -->
-                        <div class="py-3 px-3 mb-4 rounded-3 text-center" style="background: {{ $priceBg }}; border: 1px solid {{ $priceBorder }};">
-                            <div class="d-flex justify-content-center align-items-baseline">
-                                <span class="fs-5 fw-bold me-1" style="color: {{ $priceColor }};">$</span>
-                                <span class="display-6 fw-extrabold" style="color: {{ $priceColor }}; font-variant-numeric: tabular-nums;">{{ number_format($plan->precio_mensual, 2) }}</span>
-                                <span class="small ms-1" style="color: {{ $priceColor }}; opacity: 0.85;">/ mes</span>
+                        <h3 class="rivas-h3 mb-2">{{ $plan->nombre }}</h3>
+                        <p class="rivas-text-secondary mb-4" style="min-height: 44px;">
+                            {{ $plan->descripcion ?: 'Conexión simétrica dedicada de fibra óptica de alta velocidad.' }}
+                        </p>
+
+                        <!-- Precio Grande y Claro -->
+                        <div class="py-3 mb-4" style="border-top: 1px solid var(--rivas-border); border-bottom: 1px solid var(--rivas-border);">
+                            <div class="d-flex align-items-baseline gap-1">
+                                <span class="fs-4 fw-bold text-dark">$</span>
+                                <span class="fw-bold text-dark" style="font-size: 2.75rem; line-height: 1; font-variant-numeric: tabular-nums;">{{ number_format($plan->precio_mensual, 2) }}</span>
+                                <span class="rivas-text-secondary">/ mes</span>
                             </div>
-                            <span class="small d-block mt-1" style="color: {{ $priceColor }}; opacity: 0.85; font-size: 0.775rem;">IVA incluido • Sin plazo forzoso</span>
+                            <span class="rivas-text-secondary d-block mt-1">MXN · IVA incluido · Sin plazo forzoso</span>
                         </div>
 
-                        <!-- Lista de Características -->
-                        <ul class="list-unstyled small text-secondary mb-4 d-flex flex-column gap-2 flex-grow-1" style="font-size: 0.9rem;">
+                        <!-- Características -->
+                        <ul class="list-unstyled rivas-text-secondary mb-4 d-flex flex-column gap-2 flex-grow-1">
                             <li class="d-flex align-items-center gap-2">
-                                <i class="bi bi-check-circle-fill" style="color: {{ $checkColor }};"></i>
-                                <span><strong>{{ $plan->velocidad_descarga }} Mbps</strong> de descarga garantizada</span>
+                                <i class="bi bi-check2 text-primary fs-5"></i>
+                                <span><strong class="text-dark">{{ $plan->velocidad_descarga }} Mbps</strong> de descarga garantizada</span>
                             </li>
                             <li class="d-flex align-items-center gap-2">
-                                <i class="bi bi-check-circle-fill" style="color: {{ $checkColor }};"></i>
-                                <span><strong>{{ $plan->velocidad_carga }} Mbps</strong> de subida simétrica real</span>
+                                <i class="bi bi-check2 text-primary fs-5"></i>
+                                <span><strong class="text-dark">{{ $plan->velocidad_carga }} Mbps</strong> de subida simétrica real</span>
                             </li>
                             <li class="d-flex align-items-center gap-2">
-                                <i class="bi bi-check-circle-fill" style="color: {{ $checkColor }};"></i>
-                                <span>Módem WiFi Doble Banda (2.4 & 5.0 GHz)</span>
+                                <i class="bi bi-check2 text-primary fs-5"></i>
+                                <span>Módem WiFi Doble Banda (2.4 y 5.0 GHz)</span>
                             </li>
                             <li class="d-flex align-items-center gap-2">
-                                <i class="bi bi-check-circle-fill" style="color: {{ $checkColor }};"></i>
+                                <i class="bi bi-check2 text-primary fs-5"></i>
                                 <span>Datos ilimitados sin reducción de velocidad</span>
                             </li>
                             <li class="d-flex align-items-center gap-2">
-                                <i class="bi bi-check-circle-fill" style="color: {{ $checkColor }};"></i>
+                                <i class="bi bi-check2 text-primary fs-5"></i>
                                 <span>Soporte técnico preferente en tu comunidad</span>
                             </li>
                         </ul>
 
-                        <!-- Botón de Contratación con Color Temático -->
-                        <a href="{{ route('reservaciones.create', ['plan_id' => $plan->id]) }}" class="btn {{ $btnClass }} w-100 py-2_5 fw-semibold mt-auto">
-                            Solicitar Este Plan <i class="bi bi-arrow-right ms-1"></i>
+                        <a href="{{ route('reservaciones.create', ['plan_id' => $plan->id]) }}" class="btn {{ $isFeatured ? 'btn-brand-primary' : 'btn-outline-primary' }} w-100 mt-auto">
+                            Solicitar Este Plan <i class="bi bi-arrow-right"></i>
                         </a>
                     </div>
                 </div>
             @empty
                 <div class="col-12 text-center py-5">
-                    <div class="p-5 bg-white rounded-4 border">
-                        <i class="bi bi-broadcast text-muted display-4"></i>
-                        <h5 class="mt-3 text-dark fw-bold">Actualizando catálogo de planes</h5>
-                        <p class="text-muted small">Por favor consulta nuevamente en unos momentos o contáctanos directamente.</p>
+                    <div class="rivas-surface p-5">
+                        <i class="bi bi-broadcast text-slate display-4"></i>
+                        <h3 class="rivas-h3 mt-3">Actualizando catálogo de planes</h3>
+                        <p class="rivas-text-secondary mb-0">Por favor consulta nuevamente en unos momentos o contáctanos directamente.</p>
                     </div>
                 </div>
             @endforelse
         </div>
-
-        <div class="text-center mt-5">
-            <a href="{{ route('planes.index') }}" class="btn btn-outline-primary px-4 py-2 fw-semibold" style="border-radius: 0.625rem;">
-                Ver tabla comparativa completa <i class="bi bi-arrow-right ms-1"></i>
-            </a>
-        </div>
     </div>
 </section>
 
-<!-- Promociones Vigentes (Condicional) -->
+<!-- =========================================================
+     PROMOCIONES VIGENTES (SOBRIO, SIN EXCESO DE COLORES)
+     ========================================================= -->
 @if ($promociones->isNotEmpty())
-<section class="py-5" style="background-color: var(--rc-bg); border-top: 1px solid var(--rc-border); border-bottom: 1px solid var(--rc-border);">
-    <div class="container py-3">
-        <div class="text-center mb-5">
-            <h2 class="display-6 fw-extrabold text-dark tracking-tight mb-2">Promociones Activas por Tiempo Limitado</h2>
-            <p class="text-secondary mx-auto" style="max-width: 600px; font-size: 1.05rem;">Aprovecha descuentos en instalación y mensualidades para nuevas contrataciones.</p>
+<section class="py-5 bg-white" style="border-top: 1px solid var(--rivas-border);">
+    <div class="container py-4">
+        <div class="row align-items-end mb-5 g-3">
+            <div class="col-lg-8">
+                <span class="rivas-kicker mb-2">Promociones Vigentes</span>
+                <h2 class="rivas-h2 mb-0">Beneficios activos por tiempo limitado</h2>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a href="{{ route('promociones.index') }}" class="btn btn-outline-primary btn-sm">
+                    Ver todas las promociones <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
         </div>
 
-        <div class="row g-4 justify-content-center">
+        <div class="row g-4">
             @foreach ($promociones as $promo)
                 <div class="col-md-4">
-                    <div class="card h-100 rounded-4 overflow-hidden bg-white shadow-sm" style="border: 1px solid var(--rc-border);">
-                        <div class="p-3 text-white d-flex justify-content-between align-items-center" style="background-color: var(--rc-dark);">
-                            <h5 class="fw-bold mb-0 text-white fs-6">{{ $promo->titulo }}</h5>
-                            <small class="text-secondary font-monospace" style="font-size: 0.75rem;">Vence: {{ $promo->fecha_vencimiento->format('d/m/Y') }}</small>
+                    <div class="rivas-surface h-100 overflow-hidden d-flex flex-column">
+                        <div class="p-3 d-flex justify-content-between align-items-center" style="background-color: var(--rivas-midnight); border-bottom: 1px solid var(--rivas-dark-surface);">
+                            <h5 class="fw-semibold mb-0 text-white fs-6">{{ $promo->titulo }}</h5>
+                            <span class="font-monospace" style="font-size: 0.78rem; color: var(--rivas-green);">{{ $promo->fecha_vencimiento->format('d/m/Y') }}</span>
                         </div>
-                        <div class="card-body p-4 d-flex flex-column">
-                            <p class="text-secondary small mb-3" style="line-height: 1.6;">{{ $promo->descripcion }}</p>
-                            
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <p class="rivas-text-secondary mb-3">{{ $promo->descripcion }}</p>
                             @if ($promo->planes->isNotEmpty())
-                                <div class="mb-4">
-                                    <span class="small fw-semibold text-dark d-block mb-1">Aplica en:</span>
-                                    <div class="small text-muted">
-                                        @foreach ($promo->planes as $p)
-                                            <span class="me-2">• {{ $p->nombre }}</span>
-                                        @endforeach
-                                    </div>
+                                <div class="mb-4 rivas-text-secondary">
+                                    <strong class="text-dark d-block mb-1">Aplica en:</strong>
+                                    @foreach ($promo->planes as $p)
+                                        <span class="me-2">• {{ $p->nombre }}</span>
+                                    @endforeach
                                 </div>
                             @endif
-
-                            <div class="mt-auto pt-3 border-top">
-                                <a href="{{ route('reservaciones.create') }}" class="btn btn-brand-primary w-100 fw-semibold py-2">
-                                    Aprovechar Promoción
-                                </a>
-                            </div>
+                            <a href="{{ route('reservaciones.create') }}" class="btn btn-brand-primary w-100 mt-auto">
+                                Aprovechar Promoción
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -434,77 +483,74 @@
 </section>
 @endif
 
-
-
-<!-- Mosaico Visual de Fotos de Trabajos en la Región -->
-<section class="py-5" style="background-color: var(--rc-bg); border-top: 1px solid var(--rc-border);">
-    <div class="container py-3">
-        <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
-            <div>
-                <span class="text-primary fw-bold text-uppercase small" style="letter-spacing: 0.05em;">Galería de Campo</span>
-                <h3 class="fw-extrabold text-dark tracking-tight mt-1 mb-0">Nuestros despliegues técnicos en la región</h3>
+<!-- =========================================================
+     COBERTURA Y DESPLIEGUES REALES — SECCIÓN OSCURA (#090D12)
+     ========================================================= -->
+<section class="py-5" style="background-color: var(--rivas-obsidian); border-top: 1px solid var(--rivas-dark-surface);">
+    <div class="container py-5">
+        <div class="row align-items-end mb-5 g-4">
+            <div class="col-lg-7">
+                <span class="rivas-kicker-dark mb-2">Cobertura y Operación en Campo</span>
+                <h2 class="rivas-h2 text-white mb-2">Presencia real en Pinotepa Nacional y comunidades de la región.</h2>
+                <p class="mb-0" style="color: #94A3B8; max-width: 600px;">
+                    Fotografías reales de nuestras cuadrillas, empalmes por fusión e infraestructura instalada en la Costa Chica.
+                </p>
             </div>
-            <a href="{{ route('nosotros') }}" class="btn btn-sm btn-outline-primary px-3 py-2 fw-semibold">
-                Conoce más de nuestro equipo <i class="bi bi-arrow-right ms-1"></i>
-            </a>
+            <div class="col-lg-5 text-lg-end">
+                <a href="{{ route('cobertura') }}" class="btn btn-brand-outline-light">
+                    Consultar Cobertura Completa <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
         </div>
 
-        <div class="row g-3">
-            <div class="col-md-4 col-6">
-                <div class="rounded-4 overflow-hidden position-relative shadow-sm" style="height: 220px; border: 1px solid rgba(226, 232, 240, 0.9);">
-                    <img src="/img/trabajos/1.webp" alt="Tendido de fibra óptica" class="w-100 h-100 object-fit-cover">
-                    <div class="position-absolute bottom-0 start-0 end-0 p-3 text-white" style="background: linear-gradient(0deg, rgba(10,17,40,0.85) 0%, transparent 100%);">
-                        <span class="small fw-medium">Infraestructura en postes</span>
+        <!-- Mosaico Asimétrico de Fotografías Reales -->
+        <div class="row g-3 mb-5">
+            <div class="col-lg-7">
+                <div class="rivas-photo-frame-dark position-relative" style="height: 360px;">
+                    <img src="/img/trabajos/1.webp" alt="Tendido de fibra óptica en postes" class="w-100 h-100 object-fit-cover">
+                    <div class="position-absolute bottom-0 start-0 end-0 p-3 text-white" style="background-color: rgba(9, 13, 18, 0.78);">
+                        <span class="small fw-medium">Infraestructura troncal en postes</span>
                     </div>
                 </div>
             </div>
-            <div class="col-md-4 col-6">
-                <div class="rounded-4 overflow-hidden position-relative shadow-sm" style="height: 220px; border: 1px solid rgba(226, 232, 240, 0.9);">
-                    <img src="/img/trabajos/2.webp" alt="Instalación técnica en poste" class="w-100 h-100 object-fit-cover">
-                    <div class="position-absolute bottom-0 start-0 end-0 p-3 text-white" style="background: linear-gradient(0deg, rgba(10,17,40,0.85) 0%, transparent 100%);">
-                        <span class="small fw-medium">Instalación domiciliaria</span>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4 col-12">
-                <div class="rounded-4 overflow-hidden position-relative shadow-sm" style="height: 220px; border: 1px solid rgba(226, 232, 240, 0.9);">
-                    <img src="/img/trabajos/3.webp" alt="Equipo de telecomunicaciones" class="w-100 h-100 object-fit-cover">
-                    <div class="position-absolute bottom-0 start-0 end-0 p-3 text-white" style="background: linear-gradient(0deg, rgba(10,17,40,0.85) 0%, transparent 100%);">
+            <div class="col-lg-5 d-flex flex-column gap-3">
+                <div class="rivas-photo-frame-dark position-relative" style="height: 172px;">
+                    <img src="/img/trabajos/3.webp" alt="Empalmes de fibra óptica por fusión" class="w-100 h-100 object-fit-cover">
+                    <div class="position-absolute bottom-0 start-0 end-0 p-3 text-white" style="background-color: rgba(9, 13, 18, 0.78);">
                         <span class="small fw-medium">Fibra óptica por fusión</span>
                     </div>
                 </div>
+                <div class="rivas-photo-frame-dark position-relative" style="height: 172px;">
+                    <img src="/img/trabajos/5.webp" alt="Instalación domiciliaria en la comunidad" class="w-100 h-100 object-fit-cover">
+                    <div class="position-absolute bottom-0 start-0 end-0 p-3 text-white" style="background-color: rgba(9, 13, 18, 0.78);">
+                        <span class="small fw-medium">Instalación domiciliaria certificada</span>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
-</section>
 
-<!-- Llamado a la Acción Final: Vibrante, Cálido y con Garantías de Confianza -->
-<section class="py-5 position-relative overflow-hidden" style="background: linear-gradient(135deg, #0a1128 0%, #0d1e4c 50%, #0a1128 100%); border-top: 1px solid rgba(255,255,255,0.08);">
-    <div class="container py-4 text-center position-relative" style="z-index: 2;">
-        <div class="row justify-content-center">
-            <div class="col-lg-9">
-                <h2 class="display-5 fw-extrabold text-white tracking-tight mb-3" style="text-shadow: 0 2px 10px rgba(0,0,0,0.5);">
-                    Conéctate hoy con internet confiable en tu comunidad
-                </h2>
-                
-                <p class="lead text-light mb-4 mx-auto" style="max-width: 620px; font-size: 1.15rem; line-height: 1.75; opacity: 0.9;">
-                    Sin contratos forzosos ni letras chiquitas. Planes accesibles desde $300/mes para Pinotepa Nacional, San Juan Colorado, Collantes y localidades cercanas.
-                </p>
-
-                <div class="d-flex flex-wrap gap-3 justify-content-center mb-3">
-                    <a href="{{ route('reservaciones.create') }}" class="btn btn-brand-primary btn-lg px-4 py-2_5 shadow-lg">
-                        <i class="bi bi-calendar-check me-2"></i> Solicitar Instalación Inmediata
-                    </a>
-                    <a href="https://wa.me/529541234567?text=Hola,%20quisiera%20asesor%C3%ADa%20para%20contratar%20internet." 
-                       target="_blank" 
-                       rel="noopener noreferrer" 
-                       class="btn btn-brand-outline-light btn-lg px-4 py-2_5">
-                        <i class="bi bi-whatsapp text-success me-2 fs-5"></i> Hablar con un Asesor
-                    </a>
+        <!-- Localidades Activas -->
+        <div class="rivas-dark-panel p-4">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="status-dot"></span>
+                        <span class="text-white fw-semibold" style="font-size: 0.9375rem;">Localidades con servicio activo</span>
+                    </div>
+                    <p class="rivas-text-secondary mb-0" style="color: #94A3B8;">
+                        La Cruz Pinotepa Nacional · El Carrizo · Piedra Blanca · Cerro de la Esperanza (El Chivo) · Pocitos · Collantes · La Boquilla · Morelos · San Juan Colorado
+                    </p>
                 </div>
-
-                <div class="text-secondary small mt-2">
-                    <span class="text-white-50"><i class="bi bi-geo-alt-fill text-danger me-1"></i> Cobertura en La Cruz, El Carrizo, Piedra Blanca, El Chivo, Pocitos, Collantes, La Boquilla, Morelos y San Juan Colorado</span>
+                <div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
+                    <a href="{{ route('reservaciones.create') }}" class="btn btn-brand-primary">
+                        Solicitar Instalación
+                    </a>
+                    <a href="https://wa.me/529541234567?text=Hola,%20quisiera%20asesor%C3%ADa%20para%20contratar%20internet."
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn btn-brand-outline-light">
+                        <i class="bi bi-whatsapp" style="color: var(--rivas-green);"></i> WhatsApp
+                    </a>
                 </div>
             </div>
         </div>
@@ -517,7 +563,7 @@
         var el = document.getElementById('heroTrabajosCarousel');
         if (el && typeof bootstrap !== 'undefined' && bootstrap.Carousel) {
             var c = bootstrap.Carousel.getOrCreateInstance(el, {
-                interval: 3500,
+                interval: 5000,
                 ride: 'carousel',
                 wrap: true,
                 pause: false
