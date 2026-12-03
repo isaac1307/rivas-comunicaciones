@@ -43,8 +43,8 @@
 
         <div class="col-lg-6">
             <div class="rivas-photo-frame mb-4" style="height: 290px;">
-                <img src="/img/trabajos/3.webp"
-                     alt="Cuadrilla e infraestructura técnica de Rivas Comunicaciones"
+                <img src="/img/trabajos/pagina-nosotros.webp"
+                     alt="Vista panorámica de las comunidades con cobertura de Rivas Comunicaciones"
                      class="w-100 h-100 object-fit-cover"
                      width="800"
                      height="500">

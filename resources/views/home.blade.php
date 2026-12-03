@@ -134,19 +134,19 @@
 
         <div class="carousel-inner h-100">
             <div class="carousel-item active">
-                <img src="/img/trabajos/1.webp" alt="Despliegue de fibra óptica en la región - Rivas Comunicaciones">
+                <img src="/img/trabajos/hero-1-fibra-optica.webp" alt="Medición de potencia óptica y fusión de fibra - Rivas Comunicaciones">
             </div>
             <div class="carousel-item">
-                <img src="/img/trabajos/2.webp" alt="Instalaciones técnicas en campo">
+                <img src="/img/trabajos/hero-2-torre-telecomunicaciones.webp" alt="Torre de telecomunicaciones con técnico trabajando en altura">
             </div>
             <div class="carousel-item">
-                <img src="/img/trabajos/3.webp" alt="Empalmes y tendido de cable de fibra óptica">
+                <img src="/img/trabajos/hero-3-cobertura-comunidades.webp" alt="Vista panorámica de la zona de cobertura en la comunidad">
             </div>
             <div class="carousel-item">
-                <img src="/img/trabajos/4.webp" alt="Infraestructura y equipos de telecomunicaciones">
+                <img src="/img/trabajos/hero-4-caja-nap-fibra.webp" alt="Caja NAP de distribución de fibra óptica">
             </div>
             <div class="carousel-item">
-                <img src="/img/trabajos/5.webp" alt="Atención e instalación a clientes en la comunidad">
+                <img src="/img/trabajos/hero-5-antena-enlace.webp" alt="Antena de enlace inalámbrico instalada en azotea">
             </div>
         </div>
 
@@ -280,7 +280,7 @@
         <div class="row align-items-center g-5 mb-5">
             <div class="col-lg-7">
                 <div class="rivas-photo-frame">
-                    <img src="/img/trabajos/2.webp" alt="Instalación técnica de fibra óptica en campo" class="w-100 object-fit-cover" style="height: 400px;">
+                    <img src="/img/trabajos/servicio-velocidad-simetrica.jpeg" alt="Velocidad 1:1 simétrica y estabilidad ante el clima" class="w-100 object-fit-cover" style="height: 400px;">
                 </div>
             </div>
             <div class="col-lg-5">
@@ -331,7 +331,7 @@
             </div>
             <div class="col-lg-7 order-1 order-lg-2">
                 <div class="rivas-photo-frame">
-                    <img src="/img/trabajos/4.webp" alt="Infraestructura y equipos de telecomunicaciones Rivas" class="w-100 object-fit-cover" style="height: 380px;">
+                    <img src="/img/trabajos/servicio-wifi-doble-banda-gigabit.png" alt="WiFi Doble Banda Gigabit y soporte técnico local Rivas" class="w-100 object-fit-cover" style="height: 380px;">
                 </div>
             </div>
         </div>
@@ -507,23 +507,23 @@
         <div class="row g-3 mb-5">
             <div class="col-lg-7">
                 <div class="rivas-photo-frame-dark position-relative" style="height: 360px;">
-                    <img src="/img/trabajos/1.webp" alt="Tendido de fibra óptica en postes" class="w-100 h-100 object-fit-cover">
+                    <img src="/img/trabajos/galeria-1-fusion-fibra.webp" alt="Medición de potencia óptica y empalme de fibra" class="w-100 h-100 object-fit-cover">
                     <div class="position-absolute bottom-0 start-0 end-0 p-3 text-white" style="background-color: rgba(9, 13, 18, 0.78);">
-                        <span class="small fw-medium">Infraestructura troncal en postes</span>
+                        <span class="small fw-medium">Medición óptica y fusión de fibra</span>
                     </div>
                 </div>
             </div>
             <div class="col-lg-5 d-flex flex-column gap-3">
                 <div class="rivas-photo-frame-dark position-relative" style="height: 172px;">
-                    <img src="/img/trabajos/3.webp" alt="Empalmes de fibra óptica por fusión" class="w-100 h-100 object-fit-cover">
+                    <img src="/img/trabajos/galeria-2-cobertura-regional.webp" alt="Vista panorámica de cobertura en la comunidad" class="w-100 h-100 object-fit-cover">
                     <div class="position-absolute bottom-0 start-0 end-0 p-3 text-white" style="background-color: rgba(9, 13, 18, 0.78);">
-                        <span class="small fw-medium">Fibra óptica por fusión</span>
+                        <span class="small fw-medium">Cobertura regional en comunidades</span>
                     </div>
                 </div>
                 <div class="rivas-photo-frame-dark position-relative" style="height: 172px;">
-                    <img src="/img/trabajos/5.webp" alt="Instalación domiciliaria en la comunidad" class="w-100 h-100 object-fit-cover">
+                    <img src="/img/trabajos/galeria-3-enlaces-antenas.webp" alt="Antena de enlace instalada en azotea" class="w-100 h-100 object-fit-cover">
                     <div class="position-absolute bottom-0 start-0 end-0 p-3 text-white" style="background-color: rgba(9, 13, 18, 0.78);">
-                        <span class="small fw-medium">Instalación domiciliaria certificada</span>
+                        <span class="small fw-medium">Enlaces y antenas en operación</span>
                     </div>
                 </div>
             </div>

@@ -128,24 +128,50 @@
            HEADER BLANCO, LIMPIO Y SOFISTICADO
            ========================================================= */
         .site-navbar {
-            background-color: var(--rivas-white);
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--rivas-border);
-            padding-top: 0.9rem;
-            padding-bottom: 0.9rem;
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+            transition: box-shadow 200ms ease, border-color 200ms ease;
+        }
+
+        .site-navbar.is-scrolled {
+            box-shadow: 0 6px 20px -10px rgba(9, 13, 18, 0.14);
+            border-bottom-color: #CBD5E1;
         }
 
         .site-navbar .nav-link {
             color: #334155;
             font-size: 0.9375rem;
             font-weight: 500;
-            padding: 0.5rem 0.9rem;
+            padding: 0.55rem 0.9rem;
             border-radius: 6px;
+            position: relative;
             transition: color 200ms ease, background-color 200ms ease;
+        }
+
+        .site-navbar .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0.9rem;
+            right: 0.9rem;
+            bottom: 0.2rem;
+            height: 2px;
+            background-color: var(--rivas-blue);
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 200ms ease;
         }
 
         .site-navbar .nav-link:hover {
             color: var(--rivas-obsidian);
-            background-color: var(--rivas-arctic);
+        }
+
+        .site-navbar .nav-link:hover::after,
+        .site-navbar .nav-link.active::after {
+            transform: scaleX(1);
         }
 
         .site-navbar .nav-link.active {
@@ -153,11 +179,58 @@
             font-weight: 600;
         }
 
+        .nav-divider {
+            width: 1px;
+            height: 24px;
+            background-color: var(--rivas-border);
+        }
+
+        .btn-nav-support {
+            min-height: 40px;
+            padding: 0.45rem 0.85rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--rivas-obsidian);
+            background-color: transparent;
+            border: 1px solid transparent;
+            border-radius: 6px;
+        }
+
+        .btn-nav-support:hover,
+        .btn-nav-support:focus-visible,
+        .btn-nav-support[aria-expanded="true"] {
+            background-color: var(--rivas-arctic);
+            border-color: var(--rivas-border);
+            color: var(--rivas-obsidian);
+        }
+
+        .btn-nav-admin {
+            width: 40px;
+            height: 40px;
+            min-height: 40px;
+            padding: 0;
+            border-radius: 6px;
+            border: 1px solid var(--rivas-border);
+            color: var(--rivas-slate);
+            background-color: var(--rivas-white);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 200ms ease, border-color 200ms ease, background-color 200ms ease;
+        }
+
+        .btn-nav-admin:hover {
+            color: var(--rivas-blue);
+            border-color: var(--rivas-blue);
+            background-color: var(--rivas-arctic);
+        }
+
         .site-navbar .dropdown-menu {
             border: 1px solid var(--rivas-border);
             border-radius: 8px;
-            box-shadow: 0 8px 24px -8px rgba(9, 13, 18, 0.12);
+            box-shadow: 0 10px 28px -8px rgba(9, 13, 18, 0.14);
             padding: 0.5rem;
+            min-width: 230px;
         }
 
         .site-navbar .dropdown-item {
@@ -170,6 +243,20 @@
         .site-navbar .dropdown-item:hover {
             background-color: var(--rivas-arctic);
             color: var(--rivas-blue);
+        }
+
+        @media (max-width: 991.98px) {
+            .site-navbar .nav-link::after {
+                display: none;
+            }
+            .site-navbar .nav-link.active {
+                background-color: var(--rivas-arctic);
+            }
+            .nav-actions-mobile {
+                border-top: 1px solid var(--rivas-border);
+                margin-top: 0.75rem;
+                padding-top: 1rem !important;
+            }
         }
 
         /* =========================================================
@@ -412,7 +499,7 @@
 <body>
 
     <!-- HEADER: Blanco, limpio, sofisticado -->
-    <nav class="navbar navbar-expand-lg site-navbar sticky-top">
+    <nav id="siteNavbar" class="navbar navbar-expand-lg site-navbar sticky-top">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center py-0" href="{{ route('home') }}">
                 <img src="/img/logo.svg" alt="Rivas Comunicaciones" height="42" class="d-inline-block">
@@ -444,26 +531,38 @@
                     </li>
                 </ul>
 
-                <div class="d-flex align-items-center gap-3 pt-2 pt-lg-0">
+                <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 gap-lg-2 nav-actions-mobile">
+                    <div class="nav-divider d-none d-lg-block me-1"></div>
+
                     <div class="dropdown">
-                        <button class="btn btn-sm btn-link text-decoration-none text-dark fw-medium dropdown-toggle px-2" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="min-height: 40px;">
-                            <i class="bi bi-headset text-primary"></i> Soporte
+                        <button class="btn btn-nav-support dropdown-toggle w-100 w-lg-auto justify-content-between justify-content-lg-center" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span><i class="bi bi-headset text-primary me-1"></i> Soporte</span>
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end">
-                            <li><a class="dropdown-item py-2" href="{{ route('tickets.create') }}"><i class="bi bi-ticket-perforated me-2 text-primary"></i>Levantar Ticket</a></li>
+                            <li>
+                                <a class="dropdown-item py-2" href="{{ route('tickets.create') }}">
+                                    <i class="bi bi-ticket-perforated me-2 text-primary"></i>Levantar Ticket
+                                </a>
+                            </li>
                             <li><hr class="dropdown-divider my-1"></li>
                             <li><h6 class="dropdown-header small text-slate">Línea Técnica y Ventas</h6></li>
-                            <li><span class="dropdown-item-text small fw-semibold text-dark"><i class="bi bi-telephone me-2 text-primary"></i>(954) 123-4567</span></li>
+                            <li>
+                                <a class="dropdown-item py-2 fw-semibold text-dark" href="tel:9541234567">
+                                    <i class="bi bi-telephone me-2 text-primary"></i>(954) 123-4567
+                                </a>
+                            </li>
                         </ul>
                     </div>
 
-                    <a href="{{ route('reservaciones.create') }}" class="btn btn-sm btn-brand-primary px-3">
-                        Contratar Ahora
-                    </a>
+                    <div class="d-flex align-items-center gap-2">
+                        <a href="{{ route('reservaciones.create') }}" class="btn btn-sm btn-brand-primary px-3 flex-grow-1 flex-lg-grow-0" style="min-height: 42px;">
+                            Contratar Ahora <i class="bi bi-arrow-right"></i>
+                        </a>
 
-                    <a href="{{ route('admin.login') }}" class="text-slate p-1" title="Acceso Administrativo">
-                        <i class="bi bi-shield-lock"></i>
-                    </a>
+                        <a href="{{ route('admin.login') }}" class="btn-nav-admin flex-shrink-0" title="Acceso Administrativo" aria-label="Acceso Administrativo">
+                            <i class="bi bi-shield-lock"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -590,6 +689,17 @@
 
     <!-- Bootstrap 5.3 Bundle JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script>
+        (function () {
+            var nav = document.getElementById('siteNavbar');
+            if (!nav) return;
+            var onScroll = function () {
+                nav.classList.toggle('is-scrolled', window.scrollY > 8);
+            };
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+        })();
+    </script>
     @stack('scripts')
 </body>
 </html>

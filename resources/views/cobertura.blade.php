@@ -84,7 +84,7 @@
                     </p>
 
                     <div class="rivas-photo-frame-dark mb-4" style="height: 160px; border-radius: 8px; overflow: hidden; border: 1px solid var(--rivas-dark-surface);">
-                        <img src="/img/trabajos/1.webp" alt="Infraestructura regional de cobertura Rivas" class="w-100 h-100 object-fit-cover">
+                        <img src="/img/trabajos/pagina-cobertura.webp" alt="Vista panorámica de cobertura regional Rivas" class="w-100 h-100 object-fit-cover">
                     </div>
 
                     <div class="d-flex flex-column gap-2 mt-auto">
