@@ -3,103 +3,120 @@
 @section('title', 'Contacto y Atención al Cliente')
 
 @section('content')
-<section class="rivas-page-header-light">
+<section class="rivas-page-banner">
     <div class="container">
-        <span class="rivas-kicker mb-2">Atención al Cliente</span>
-        <h1 class="rivas-h1 mb-3">Centro de Contacto & Atención</h1>
-        <p class="text-slate mb-0" style="max-width: 650px;">
-            ¿Tienes dudas sobre nuestros servicios, facturación o deseas contratar? Envíanos un mensaje o comunícate por nuestras líneas directas.
+        <span class="rivas-page-banner-eyebrow">Atención Directa</span>
+        <h1>Contacto y atención al cliente</h1>
+        <p>
+            ¿Tienes dudas sobre cobertura, planes o tu servicio actual? Escríbenos por este formulario o comunícate directo al 954 124 4399.
         </p>
+    </div>
+    <div class="rivas-page-banner-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 42" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,14 C360,16 960,42 1220,30 C1320,25 1385,10 1440,0 L1440,42 L0,42 Z" fill="#EAEEF4"/>
+        </svg>
     </div>
 </section>
 
 <div class="container py-5">
-    <div class="row g-5">
-        <!-- Formulario -->
-        <div class="col-lg-7">
-            <div class="rivas-surface p-4 p-md-5">
-                <h3 class="rivas-h3 mb-4"><i class="bi bi-chat-left-dots me-2 text-primary"></i>Envíanos un Mensaje</h3>
+    <div class="row g-4 align-items-start">
+        <div class="col-lg-7 rivas-scroll-item">
+            <div class="rivas-card p-4 p-md-5">
+                <h2 class="h4 fw-bold mb-1">Envíanos un mensaje</h2>
+                <p class="rivas-text-secondary mb-4">Te respondemos a la brevedad en horario de atención.</p>
 
-                    <form action="{{ route('contacto.store') }}" method="POST">
-                        @csrf
+                <form action="{{ route('contacto.store') }}" method="POST">
+                    @csrf
 
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <label for="nombre" class="form-label fw-semibold small">Nombre Completo *</label>
-                                <input type="text" class="form-control @error('nombre') is-invalid @enderror" id="nombre" name="nombre" value="{{ old('nombre') }}" placeholder="Ej. Juan Pérez" required>
-                                @error('nombre')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-
-                            <div class="col-md-6">
-                                <label for="correo_electronico" class="form-label fw-semibold small">Correo Electrónico *</label>
-                                <input type="email" class="form-control @error('correo_electronico') is-invalid @enderror" id="correo_electronico" name="correo_electronico" value="{{ old('correo_electronico') }}" placeholder="ejemplo@correo.com" required>
-                                @error('correo_electronico')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-
-                            <div class="col-md-6">
-                                <label for="telefono" class="form-label fw-semibold small">Teléfono / WhatsApp</label>
-                                <input type="tel" class="form-control @error('telefono') is-invalid @enderror" id="telefono" name="telefono" value="{{ old('telefono') }}" placeholder="777-123-4567">
-                                @error('telefono')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-
-                            <div class="col-md-6">
-                                <label for="asunto" class="form-label fw-semibold small">Asunto *</label>
-                                <input type="text" class="form-control @error('asunto') is-invalid @enderror" id="asunto" name="asunto" value="{{ old('asunto') }}" placeholder="Ej. Información sobre cobertura" required>
-                                @error('asunto')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-
-                            <div class="col-12">
-                                <label for="mensaje" class="form-label fw-semibold small">Mensaje o Consulta *</label>
-                                <textarea class="form-control @error('mensaje') is-invalid @enderror" id="mensaje" name="mensaje" rows="5" placeholder="Escribe aquí los detalles de tu consulta..." required>{{ old('mensaje') }}</textarea>
-                                @error('mensaje')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-
-                            <div class="col-12 mt-4">
-                                <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold shadow-sm">
-                                    <i class="bi bi-send-fill me-2"></i> Enviar Mensaje
-                                </button>
-                            </div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="nombre" class="form-label">Nombre completo *</label>
+                            <input type="text" class="form-control @error('nombre') is-invalid @enderror" id="nombre" name="nombre" value="{{ old('nombre') }}" placeholder="Ej. Juan Pérez" required>
+                            @error('nombre')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
-                    </form>
+
+                        <div class="col-md-6">
+                            <label for="correo_electronico" class="form-label">Correo electrónico *</label>
+                            <input type="email" class="form-control @error('correo_electronico') is-invalid @enderror" id="correo_electronico" name="correo_electronico" value="{{ old('correo_electronico') }}" placeholder="ejemplo@correo.com" required>
+                            @error('correo_electronico')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="telefono" class="form-label">Teléfono / WhatsApp</label>
+                            <input type="tel" class="form-control @error('telefono') is-invalid @enderror" id="telefono" name="telefono" value="{{ old('telefono') }}" placeholder="Ej. 954 000 0000">
+                            @error('telefono')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="asunto" class="form-label">Asunto *</label>
+                            <input type="text" class="form-control @error('asunto') is-invalid @enderror" id="asunto" name="asunto" value="{{ old('asunto') }}" placeholder="Ej. Cobertura en mi calle" required>
+                            @error('asunto')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="col-12">
+                            <label for="mensaje" class="form-label">Mensaje *</label>
+                            <textarea class="form-control @error('mensaje') is-invalid @enderror" id="mensaje" name="mensaje" rows="5" placeholder="Cuéntanos en qué te podemos ayudar..." required>{{ old('mensaje') }}</textarea>
+                            @error('mensaje')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="col-12 mt-4">
+                            <button type="submit" class="btn btn-brand-primary btn-pill btn-lg w-100">
+                                Enviar mensaje <i class="bi bi-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </form>
             </div>
         </div>
 
-        <!-- Información de Sucursal y Teléfonos -->
-        <div class="col-lg-5">
-            <div class="rivas-surface p-4 mb-4">
-                <h5 class="fw-semibold mb-3 text-dark"><i class="bi bi-building text-primary me-2"></i>Oficina Central</h5>
-                <p class="rivas-text-secondary mb-3">
-                    Av. Principal s/n, Col. Centro, Pinotepa Nacional, Oaxaca, México.<br>
-                    Estacionamiento para clientes disponible.
-                </p>
+        <div class="col-lg-5 d-flex flex-column gap-4 rivas-scroll-item" style="transition-delay: 90ms;">
+            <div class="rivas-card p-4 p-md-4">
+                <h3 class="h5 fw-bold mb-3">Oficina y líneas directas</h3>
 
-                <h6 class="fw-semibold mb-2 text-dark"><i class="bi bi-clock text-primary me-2"></i>Horario de Atención</h6>
-                <ul class="list-unstyled rivas-text-secondary mb-4 d-flex flex-column gap-1">
-                    <li><strong class="text-dark">Lunes a Viernes:</strong> 8:00 AM - 7:00 PM</li>
-                    <li><strong class="text-dark">Sábados:</strong> 9:00 AM - 3:00 PM</li>
-                    <li><strong class="text-dark">Domingos:</strong> Guardia técnica para emergencias</li>
-                </ul>
+                <div class="mb-3 pb-3" style="border-bottom: 1px solid #E6ECF4;">
+                    <span class="d-block small fw-semibold mb-1" style="color: var(--rivas-navy);">Ubicación</span>
+                    <p class="rivas-text-secondary mb-0">Pinotepa Nacional, Oaxaca, México.</p>
+                </div>
 
-                <h6 class="fw-semibold mb-2 text-dark"><i class="bi bi-telephone text-primary me-2"></i>Líneas Telefónicas</h6>
-                <p class="rivas-text-secondary mb-1"><strong class="text-dark">Atención a Clientes:</strong> (954) 123-4567</p>
-                <p class="rivas-text-secondary mb-0"><strong class="text-dark">Soporte Técnico 24/7:</strong> (954) 987-6543</p>
+                <div class="mb-3 pb-3" style="border-bottom: 1px solid #E6ECF4;">
+                    <span class="d-block small fw-semibold mb-1" style="color: var(--rivas-navy);">Horario de atención</span>
+                    <p class="rivas-text-secondary mb-1">Lunes a Sábado: 8:00 AM – 8:00 PM</p>
+                    <p class="rivas-text-secondary mb-0">Domingos: Guardia técnica para emergencias</p>
+                </div>
+
+                <div>
+                    <span class="d-block small fw-semibold mb-2" style="color: var(--rivas-navy);">Teléfono y WhatsApp</span>
+                    <div class="d-flex flex-column gap-2">
+                        <a href="tel:9541244399" class="text-decoration-none fw-bold fs-5" style="color: var(--rivas-ink);">
+                            <i class="bi bi-telephone-fill me-2 text-primary"></i>954 124 4399
+                        </a>
+                        <a href="https://wa.me/529541244399?text=Hola%20Rivas%20Comunicaciones,%20tengo%20una%20consulta."
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn btn-outline-primary btn-pill btn-sm align-self-start">
+                            <i class="bi bi-whatsapp" style="color: #16A34A;"></i> Escribir por WhatsApp
+                        </a>
+                    </div>
+                </div>
             </div>
 
-            <div class="rivas-dark-panel p-4 text-white">
-                <h6 class="fw-semibold mb-2 text-white"><i class="bi bi-tools me-2" style="color: var(--rivas-cyan);"></i>¿Ya eres cliente y tienes fallas?</h6>
-                <p class="rivas-text-secondary mb-3" style="color: #94A3B8;">No necesitas esperar a que respondan tu correo. Levanta un ticket de soporte digital directamente en nuestro portal para atención inmediata.</p>
-                <a href="{{ route('tickets.create') }}" class="btn btn-brand-primary btn-sm">
-                    <i class="bi bi-ticket-detailed me-1"></i> Generar Ticket de Soporte
+            <div class="rivas-dark-panel p-4" style="border-left: 4px solid var(--rivas-lime);">
+                <h3 class="h5 fw-bold text-white mb-2">¿Ya eres cliente y tienes una falla?</h3>
+                <p class="mb-3" style="color: #C3D5E8; font-size: 0.9rem;">
+                    Levanta un ticket técnico directamente para que tu reporte quede registrado con folio y prioridad.
+                </p>
+                <a href="{{ route('tickets.create') }}" class="btn btn-brand-lime btn-pill btn-sm">
+                    Reportar una falla <i class="bi bi-arrow-right"></i>
                 </a>
             </div>
         </div>

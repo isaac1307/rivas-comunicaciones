@@ -9,77 +9,103 @@
         display: block;
         margin-bottom: 0;
     }
+
     .plan-choice-card {
-        border: 2px solid var(--rc-border);
-        border-radius: 1rem;
-        padding: 1.25rem;
-        background: #ffffff;
-        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        border: 2px solid #D5DEE9;
+        border-radius: 14px;
+        padding: 1.35rem;
+        background: var(--rivas-white);
+        transition: border-color 200ms ease, transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease, background-color 200ms ease;
         position: relative;
         height: 100%;
         display: flex;
         flex-direction: column;
     }
+
     .plan-choice-card:hover {
-        border-color: #93c5fd;
+        border-color: #9FB5D0;
         transform: translateY(-2px);
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        box-shadow: 0 12px 26px -18px rgba(4, 27, 58, 0.25);
     }
+
     .plan-radio:checked + .plan-choice-card {
-        border-color: var(--rc-primary);
-        background-color: #f8faff;
-        box-shadow: 0 0 0 1px var(--rc-primary), 0 10px 25px rgba(37, 99, 235, 0.12);
+        border-color: var(--rivas-navy);
+        background-color: #F4F8FD;
+        box-shadow: 0 0 0 2px rgba(8, 48, 96, 0.14), 0 14px 28px -18px rgba(4, 27, 58, 0.28);
     }
+
     .plan-radio:checked + .plan-choice-card .plan-check-icon {
-        background-color: var(--rc-primary);
-        color: #ffffff;
-        border-color: var(--rc-primary);
+        background-color: var(--rivas-lime);
+        color: #041B3A;
+        border-color: var(--rivas-lime);
     }
+
     .plan-radio {
         position: absolute;
         opacity: 0;
         pointer-events: none;
     }
+
     .plan-check-icon {
-        width: 22px;
-        height: 22px;
+        width: 24px;
+        height: 24px;
         border-radius: 50%;
-        border: 2px solid #cbd5e1;
+        border: 2px solid #C5D2E1;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 0.75rem;
+        font-size: 0.78rem;
         color: transparent;
-        transition: all 0.2s ease;
+        transition: all 180ms ease;
+    }
+
+    .step-badge {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background-color: var(--rivas-navy);
+        color: var(--rivas-lime);
+        font-family: var(--rivas-font-display);
+        font-weight: 800;
+        font-size: 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
     }
 </style>
 @endpush
 
 @section('content')
-<section class="rivas-page-header-light">
+<section class="rivas-page-banner">
     <div class="container">
-        <span class="rivas-kicker mb-2">Contratación en Línea</span>
-        <h1 class="rivas-h1 mb-3">Solicitar Instalación de Fibra Óptica</h1>
-        <p class="text-slate mb-0" style="max-width: 640px;">
-            Elige tu plan y dinos dónde deseas la conexión. Generaremos tu folio único para programar la visita técnica a tu domicilio.
+        <span class="rivas-page-banner-eyebrow">Contratación en Línea</span>
+        <h1>Solicitar instalación de fibra óptica</h1>
+        <p>
+            Elige tu paquete y dinos dónde necesitas el servicio. Te generaremos tu folio al instante para agendar la visita técnica.
         </p>
+    </div>
+    <div class="rivas-page-banner-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 42" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,14 C360,16 960,42 1220,30 C1320,25 1385,10 1440,0 L1440,42 L0,42 Z" fill="#EAEEF4"/>
+        </svg>
     </div>
 </section>
 
 <div class="container py-5">
     <div class="row justify-content-center">
         <div class="col-lg-10 col-xl-9">
-            <div class="rivas-surface p-4 p-md-5">
+            <div class="rivas-card p-4 p-md-5">
                 <form action="{{ route('reservaciones.store') }}" method="POST" id="formReservacion">
                     @csrf
 
-                    <!-- PASO 1: Selección Visual de Planes -->
+                    <!-- PASO 1 -->
                     <div class="mb-5">
-                        <div class="d-flex align-items-center gap-2 mb-3">
-                            <span class="d-inline-flex align-items-center justify-content-center bg-primary text-white rounded-circle fw-bold" style="width: 28px; height: 28px; font-size: 0.85rem;">1</span>
-                            <h5 class="fw-bold text-dark mb-0">Selecciona tu Paquete de Internet</h5>
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="step-badge">1</span>
+                            <h2 class="h5 fw-bold mb-0">Selecciona tu paquete</h2>
                         </div>
-                        <p class="text-muted small mb-3">Todos nuestros paquetes incluyen internet 1:1 simétrico, módem WiFi Doble Banda y 0 contratos forzosos.</p>
+                        <p class="rivas-text-secondary mb-3">Todos incluyen velocidad simétrica, módem WiFi doble banda y 0 plazos forzosos.</p>
 
                         <div class="row g-3">
                             @foreach ($planes as $plan)
@@ -88,36 +114,34 @@
                                 @endphp
                                 <div class="col-md-4">
                                     <label class="plan-choice-label h-100" for="plan_{{ $plan->id }}">
-                                        <input type="radio" 
-                                               name="plan_id" 
-                                               id="plan_{{ $plan->id }}" 
-                                               value="{{ $plan->id }}" 
-                                               class="plan-radio" 
+                                        <input type="radio"
+                                               name="plan_id"
+                                               id="plan_{{ $plan->id }}"
+                                               value="{{ $plan->id }}"
+                                               class="plan-radio"
                                                {{ $isSelected ? 'checked' : '' }}>
                                         <div class="plan-choice-card">
                                             <div class="d-flex justify-content-between align-items-start mb-2">
-                                                <h6 class="fw-bold text-dark mb-0">{{ $plan->nombre }}</h6>
+                                                <span class="fw-bold" style="color: var(--rivas-ink);">{{ $plan->nombre }}</span>
                                                 <span class="plan-check-icon">
                                                     <i class="bi bi-check-lg"></i>
                                                 </span>
                                             </div>
-                                            
+
                                             <div class="my-2">
-                                                <div class="d-flex align-items-baseline">
-                                                    <span class="display-6 fw-extrabold text-primary" style="font-variant-numeric: tabular-nums;">{{ $plan->velocidad_descarga }}</span>
-                                                    <span class="fw-bold text-dark ms-1">Mbps</span>
+                                                <div class="d-flex align-items-baseline gap-1">
+                                                    <span class="fw-bold" style="font-family: var(--rivas-font-display); font-size: 2.15rem; line-height: 1; color: var(--rivas-navy); font-variant-numeric: tabular-nums;">{{ $plan->velocidad_descarga }}</span>
+                                                    <span class="fw-bold small" style="color: var(--rivas-muted);">Mbps</span>
                                                 </div>
-                                                <small class="text-success fw-semibold">
-                                                    <i class="bi bi-arrow-down-up me-1"></i> Simétricos
-                                                </small>
+                                                <small class="fw-semibold" style="color: var(--rivas-lime-dark);">Simétricos</small>
                                             </div>
 
-                                            <div class="pt-2 border-top mt-auto">
-                                                <div class="d-flex align-items-baseline">
-                                                    <span class="fs-5 fw-bold text-dark">${{ number_format($plan->precio_mensual, 0) }}</span>
-                                                    <span class="text-muted small ms-1">/ mes</span>
+                                            <div class="pt-2 mt-auto" style="border-top: 1px solid #E3EAF3;">
+                                                <div class="d-flex align-items-baseline gap-1">
+                                                    <span class="fs-5 fw-bold" style="color: var(--rivas-ink);">${{ number_format($plan->precio_mensual, 0) }}</span>
+                                                    <span class="rivas-text-secondary" style="font-size: 0.82rem;">/ mes</span>
                                                 </div>
-                                                <small class="text-muted" style="font-size: 0.75rem;">IVA incluido</small>
+                                                <small style="font-size: 0.75rem; color: var(--rivas-muted);">IVA incluido</small>
                                             </div>
                                         </div>
                                     </label>
@@ -129,34 +153,34 @@
                         @enderror
                     </div>
 
-                    <!-- PASO 2: Datos del Titular -->
+                    <!-- PASO 2 -->
                     <div class="mb-5">
                         <div class="d-flex align-items-center gap-2 mb-3">
-                            <span class="d-inline-flex align-items-center justify-content-center bg-primary text-white rounded-circle fw-bold" style="width: 28px; height: 28px; font-size: 0.85rem;">2</span>
-                            <h5 class="fw-bold text-dark mb-0">Datos del Titular</h5>
+                            <span class="step-badge">2</span>
+                            <h2 class="h5 fw-bold mb-0">Datos del titular</h2>
                         </div>
 
                         <div class="row g-3">
                             <div class="col-md-6">
-                                <label for="nombre_solicitante" class="form-label fw-semibold small text-dark">Nombre Completo *</label>
-                                <input type="text" class="form-control py-2_5 @error('nombre_solicitante') is-invalid @enderror" id="nombre_solicitante" name="nombre_solicitante" value="{{ old('nombre_solicitante') }}" placeholder="Ej. Carlos Mendoza López" required>
+                                <label for="nombre_solicitante" class="form-label">Nombre completo *</label>
+                                <input type="text" class="form-control @error('nombre_solicitante') is-invalid @enderror" id="nombre_solicitante" name="nombre_solicitante" value="{{ old('nombre_solicitante') }}" placeholder="Ej. Carlos Mendoza López" required>
                                 @error('nombre_solicitante')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
 
                             <div class="col-md-6">
-                                <label for="telefono" class="form-label fw-semibold small text-dark">Teléfono Celular / WhatsApp *</label>
-                                <input type="tel" class="form-control py-2_5 @error('telefono') is-invalid @enderror" id="telefono" name="telefono" value="{{ old('telefono') }}" placeholder="Ej. 9541234567" required>
-                                <div class="form-text small">Te contactaremos por WhatsApp o llamada para confirmar la ruta.</div>
+                                <label for="telefono" class="form-label">Teléfono / WhatsApp *</label>
+                                <input type="tel" class="form-control @error('telefono') is-invalid @enderror" id="telefono" name="telefono" value="{{ old('telefono') }}" placeholder="Ej. 954 000 0000" required>
+                                <div class="form-text small">Te contactaremos para confirmar la visita técnica.</div>
                                 @error('telefono')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
 
                             <div class="col-md-12">
-                                <label for="correo_electronico" class="form-label fw-semibold small text-dark">Correo Electrónico (Opcional)</label>
-                                <input type="email" class="form-control py-2_5 @error('correo_electronico') is-invalid @enderror" id="correo_electronico" name="correo_electronico" value="{{ old('correo_electronico') }}" placeholder="carlos@ejemplo.com">
+                                <label for="correo_electronico" class="form-label">Correo electrónico (opcional)</label>
+                                <input type="email" class="form-control @error('correo_electronico') is-invalid @enderror" id="correo_electronico" name="correo_electronico" value="{{ old('correo_electronico') }}" placeholder="carlos@ejemplo.com">
                                 @error('correo_electronico')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
@@ -164,19 +188,19 @@
                         </div>
                     </div>
 
-                    <!-- PASO 3: Ubicación y Fecha de Instalación -->
+                    <!-- PASO 3 -->
                     <div class="mb-4">
                         <div class="d-flex align-items-center gap-2 mb-3">
-                            <span class="d-inline-flex align-items-center justify-content-center bg-primary text-white rounded-circle fw-bold" style="width: 28px; height: 28px; font-size: 0.85rem;">3</span>
-                            <h5 class="fw-bold text-dark mb-0">Ubicación y Fecha de Visita</h5>
+                            <span class="step-badge">3</span>
+                            <h2 class="h5 fw-bold mb-0">Ubicación y fecha de visita</h2>
                         </div>
 
                         <div class="row g-3">
-                            <!-- Selector de Comunidad -->
                             <div class="col-md-6">
-                                <label for="comunidad" class="form-label fw-semibold small text-dark">Comunidad o Localidad *</label>
-                                <select class="form-select py-2_5" id="comunidad" name="comunidad" required onchange="actualizarDireccionCompleta()">
-                                    <option value="" disabled {{ old('comunidad') ? '' : 'selected' }}>-- Selecciona tu comunidad --</option>
+                                <label for="comunidad" class="form-label">Comunidad o localidad *</label>
+                                <select class="form-select" id="comunidad" name="comunidad" required onchange="actualizarDireccionCompleta()">
+                                    <option value="" disabled {{ old('comunidad') ? '' : 'selected' }}>Selecciona tu comunidad</option>
+                                    <option value="Pinotepa Nacional" {{ old('comunidad') == 'Pinotepa Nacional' ? 'selected' : '' }}>Pinotepa Nacional</option>
                                     <option value="La Cruz Pinotepa Nacional" {{ old('comunidad') == 'La Cruz Pinotepa Nacional' ? 'selected' : '' }}>La Cruz Pinotepa Nacional</option>
                                     <option value="El Carrizo Pinotepa" {{ old('comunidad') == 'El Carrizo Pinotepa' ? 'selected' : '' }}>El Carrizo Pinotepa</option>
                                     <option value="Piedra Blanca" {{ old('comunidad') == 'Piedra Blanca' ? 'selected' : '' }}>Piedra Blanca</option>
@@ -191,16 +215,16 @@
                             </div>
 
                             <div class="col-md-6">
-                                <label for="fecha_solicitada" class="form-label fw-semibold small text-dark">Fecha Preferida para Visita</label>
-                                <input type="date" class="form-control py-2_5 @error('fecha_solicitada') is-invalid @enderror" id="fecha_solicitada" name="fecha_solicitada" value="{{ old('fecha_solicitada', date('Y-m-d', strtotime('+1 day'))) }}" min="{{ date('Y-m-d') }}">
+                                <label for="fecha_solicitada" class="form-label">Fecha preferida de visita</label>
+                                <input type="date" class="form-control @error('fecha_solicitada') is-invalid @enderror" id="fecha_solicitada" name="fecha_solicitada" value="{{ old('fecha_solicitada', date('Y-m-d', strtotime('+1 day'))) }}" min="{{ date('Y-m-d') }}">
                                 @error('fecha_solicitada')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
 
                             <div class="col-md-12">
-                                <label for="calle_numero" class="form-label fw-semibold small text-dark">Calle, Número y Referencias de Domicilio *</label>
-                                <input type="text" class="form-control py-2_5 @error('direccion') is-invalid @enderror" id="calle_numero" name="calle_numero" value="{{ old('calle_numero', old('direccion')) }}" placeholder="Ej. Calle Principal #14, frente a la tienda de abarrotes, portón café" required oninput="actualizarDireccionCompleta()">
+                                <label for="calle_numero" class="form-label">Calle, número y referencias *</label>
+                                <input type="text" class="form-control @error('direccion') is-invalid @enderror" id="calle_numero" name="calle_numero" value="{{ old('calle_numero', old('direccion')) }}" placeholder="Ej. Calle Principal #14, frente a la tienda de abarrotes, portón café" required oninput="actualizarDireccionCompleta()">
                                 <input type="hidden" id="direccion" name="direccion" value="{{ old('direccion') }}">
                                 @error('direccion')
                                     <div class="invalid-feedback">{{ $message }}</div>
@@ -208,8 +232,8 @@
                             </div>
 
                             <div class="col-md-12">
-                                <label for="observaciones" class="form-label fw-semibold small text-dark">Observaciones adicionales (Opcional)</label>
-                                <textarea class="form-control @error('observaciones') is-invalid @enderror" id="observaciones" name="observaciones" rows="2" placeholder="Horario en el que te encuentras en casa o detalles para el técnico...">{{ old('observaciones') }}</textarea>
+                                <label for="observaciones" class="form-label">Observaciones adicionales (opcional)</label>
+                                <textarea class="form-control @error('observaciones') is-invalid @enderror" id="observaciones" name="observaciones" rows="2" placeholder="Horario en el que te encuentras en casa o indicaciones para el técnico...">{{ old('observaciones') }}</textarea>
                                 @error('observaciones')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
@@ -219,13 +243,13 @@
                         </div>
                     </div>
 
-                    <!-- Botón de Envío -->
-                    <div class="pt-3 border-top">
-                        <button type="submit" class="btn btn-brand-primary btn-lg w-100 py-3 fw-bold shadow">
-                            <i class="bi bi-calendar-check me-2"></i> Solicitar Instalación y Generar Folio
+                    <div class="pt-4" style="border-top: 1px solid #E3EAF3;">
+                        <button type="submit" class="btn btn-brand-lime btn-pill btn-lg w-100">
+                            Solicitar instalación y generar folio <i class="bi bi-arrow-right"></i>
                         </button>
-                        <p class="text-center text-muted small mt-2 mb-0">
-                            <i class="bi bi-shield-check text-success me-1"></i> Sin cargos por adelantado. Paga hasta que tu servicio esté instalado y funcionando.
+                        <p class="text-center rivas-text-secondary mt-3 mb-0" style="font-size: 0.84rem;">
+                            <i class="bi bi-shield-check me-1" style="color: var(--rivas-lime-dark);"></i>
+                            Sin cargos por adelantado. Pagas hasta que tu servicio quede instalado y funcionando.
                         </p>
                     </div>
                 </form>

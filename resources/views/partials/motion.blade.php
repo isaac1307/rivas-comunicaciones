@@ -1,9 +1,8 @@
-{{-- Tokens de transición sobrios y precisos (200ms). Sin animaciones constantes. --}}
+{{-- Transiciones discretas de interfaz --}}
 <style>
     :root {
-        --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-        --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-        --duration-ui: 200ms;
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+        --duration-ui: 180ms;
     }
 
     .btn {
@@ -15,22 +14,12 @@
         -webkit-tap-highlight-color: transparent;
     }
 
-    /* Estado de conexión RIVAS Green (#8BC53F) — estático, sin parpadeo constante */
-    .status-dot {
-        display: inline-block;
-        width: 8px;
-        height: 8px;
-        border-radius: 9999px;
-        background-color: #8BC53F;
-        flex-shrink: 0;
-    }
-
     .dropdown-menu {
-        transition: opacity 160ms var(--ease-out);
+        transition: opacity 150ms var(--ease-out);
     }
 
     .collapsing {
-        transition: height 220ms var(--ease-out);
+        transition: height 200ms var(--ease-out);
     }
 
     @media (prefers-reduced-motion: reduce) {

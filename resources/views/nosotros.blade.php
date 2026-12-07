@@ -2,105 +2,153 @@
 
 @section('title', 'Nosotros - Acerca de Rivas Comunicaciones')
 
+@push('styles')
+<style>
+    .nosotros-stat {
+        padding: 1.35rem 1rem;
+        text-align: center;
+    }
+
+    .nosotros-stat-num {
+        font-family: var(--rivas-font-display);
+        font-size: 1.95rem;
+        font-weight: 800;
+        line-height: 1.1;
+        color: var(--rivas-navy);
+    }
+
+    .valor-card {
+        position: relative;
+        background-color: var(--rivas-white);
+        border: 1px solid #D5DEE9;
+        border-radius: 16px;
+        padding: 1.85rem;
+        height: 100%;
+        overflow: hidden;
+        transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 260ms ease;
+    }
+
+    .valor-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background-color: var(--rivas-lime);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .valor-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px -24px rgba(4, 27, 58, 0.22);
+    }
+
+    .valor-card:hover::before {
+        transform: scaleX(1);
+    }
+</style>
+@endpush
+
 @section('content')
-<section class="rivas-page-header-light">
+<section class="rivas-page-banner">
     <div class="container">
-        <span class="rivas-kicker mb-2">Acerca de Nosotros</span>
-        <h1 class="rivas-h1 mb-3">Conectando la Costa Chica con tecnología y cercanía.</h1>
-        <p class="text-slate mb-0" style="max-width: 720px;">
-            Somos Rivas Comunicaciones, un Proveedor de Servicios de Internet (ISP) regional comprometido con llevar fibra óptica de alta velocidad y soporte técnico humano directo a tu puerta.
+        <span class="rivas-page-banner-eyebrow">Acerca de Rivas</span>
+        <h1>Conectando la Costa Chica con red propia y trato cercano.</h1>
+        <p>
+            Somos un proveedor de internet regional comprometido con llevar fibra óptica estable y atención técnica directa a hogares y negocios.
         </p>
+    </div>
+    <div class="rivas-page-banner-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 42" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,14 C360,16 960,42 1220,30 C1320,25 1385,10 1440,0 L1440,42 L0,42 Z" fill="#EAEEF4"/>
+        </svg>
     </div>
 </section>
 
 <div class="container py-5">
-    <!-- Historia y Fotografía Real -->
-    <div class="row align-items-center g-5 mb-5">
-        <div class="col-lg-6">
-            <h2 class="rivas-h2 mb-3">Nuestra Trayectoria</h2>
-            <p class="text-slate mb-3">
-                Nacimos como una iniciativa local para solucionar la falta de conectividad confiable en nuestra región. Frente a las limitaciones de las compañías tradicionales, decidimos desplegar infraestructura propia de fibra óptica dedicada hasta el hogar (FTTH).
-            </p>
-            <p class="text-slate mb-4">
-                Hoy contamos con una red moderna, redundante y monitoreada por ingenieros y técnicos locales que conocen y entienden las necesidades de nuestras familias y negocios.
-            </p>
+    <div class="row align-items-stretch g-4 mb-5">
+        <div class="col-lg-6 rivas-scroll-item">
+            <div class="rivas-card p-4 p-md-5 h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <h2 class="rivas-h2 mb-3">Nuestra historia</h2>
+                    <p class="text-slate mb-3">
+                        Nacimos como una iniciativa local para resolver la falta de internet estable en nuestra región. Frente a las limitaciones de los servicios tradicionales, decidimos tender infraestructura propia de fibra óptica hasta tu domicilio.
+                    </p>
+                    <p class="text-slate mb-4">
+                        Hoy operamos una red mantenida por técnicos de la misma región que conocen el terreno y atienden directamente a nuestras familias, escuelas y comercios.
+                    </p>
+                </div>
 
-            <div class="row g-0 rivas-surface overflow-hidden">
-                <div class="col-4 p-3 text-center" style="border-right: 1px solid var(--rivas-border);">
-                    <div class="fs-3 fw-bold text-primary mb-0">99.8%</div>
-                    <span class="rivas-text-secondary">Uptime Red</span>
-                </div>
-                <div class="col-4 p-3 text-center" style="border-right: 1px solid var(--rivas-border);">
-                    <div class="fs-3 fw-bold text-dark mb-0">100%</div>
-                    <span class="rivas-text-secondary">Fibra Óptica</span>
-                </div>
-                <div class="col-4 p-3 text-center">
-                    <div class="fs-3 fw-bold text-dark mb-0">24/7</div>
-                    <span class="rivas-text-secondary">Soporte Local</span>
+                <div class="row g-0 rounded-3 overflow-hidden" style="background-color: #F4F7FB; border: 1px solid #DFE7F1;">
+                    <div class="col-4 nosotros-stat" style="border-right: 1px solid #DFE7F1;">
+                        <div class="nosotros-stat-num">10+</div>
+                        <span class="rivas-text-secondary" style="font-size: 0.82rem;">Localidades</span>
+                    </div>
+                    <div class="col-4 nosotros-stat" style="border-right: 1px solid #DFE7F1;">
+                        <div class="nosotros-stat-num">24–48h</div>
+                        <span class="rivas-text-secondary" style="font-size: 0.82rem;">Instalación</span>
+                    </div>
+                    <div class="col-4 nosotros-stat">
+                        <div class="nosotros-stat-num">0</div>
+                        <span class="rivas-text-secondary" style="font-size: 0.82rem;">Plazo forzoso</span>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="col-lg-6">
-            <div class="rivas-photo-frame mb-4" style="height: 290px;">
+        <div class="col-lg-6 d-flex flex-column gap-4 rivas-scroll-item" style="transition-delay: 90ms;">
+            <div style="height: 270px; border-radius: 16px; overflow: hidden; border: 1px solid #D5DEE9; box-shadow: 0 16px 36px -22px rgba(4, 27, 58, 0.25);">
                 <img src="/img/trabajos/pagina-nosotros.webp"
                      alt="Vista panorámica de las comunidades con cobertura de Rivas Comunicaciones"
-                     class="w-100 h-100 object-fit-cover"
-                     width="800"
-                     height="500">
+                     class="w-100 h-100 object-fit-cover">
             </div>
 
-            <div class="rivas-dark-panel p-4 text-white">
+            <div class="rivas-dark-panel p-4 flex-grow-1" style="border-left: 4px solid var(--rivas-lime);">
                 <div class="mb-3">
-                    <div class="d-flex align-items-center gap-2 mb-1">
-                        <i class="bi bi-bullseye" style="color: var(--rivas-cyan);"></i>
-                        <h5 class="fw-semibold text-white mb-0">Nuestra Misión</h5>
-                    </div>
-                    <p class="rivas-text-secondary mb-0" style="color: #94A3B8; line-height: 1.65;">
-                        Brindar acceso a internet simétrico de alta velocidad con la mejor estabilidad y soporte técnico personalizado, impulsando el desarrollo y bienestar de nuestras comunidades en la Costa Chica.
+                    <h3 class="h5 fw-bold text-white mb-1">Nuestra misión</h3>
+                    <p class="mb-0" style="color: #C3D5E8; font-size: 0.92rem; line-height: 1.65;">
+                        Brindar internet simétrico confiable con soporte técnico local real, impulsando el trabajo, la educación y los negocios en la Costa Chica.
                     </p>
                 </div>
-                <div class="pt-3" style="border-top: 1px solid var(--rivas-dark-surface);">
-                    <div class="d-flex align-items-center gap-2 mb-1">
-                        <i class="bi bi-eye" style="color: var(--rivas-cyan);"></i>
-                        <h5 class="fw-semibold text-white mb-0">Nuestra Visión</h5>
-                    </div>
-                    <p class="rivas-text-secondary mb-0" style="color: #94A3B8; line-height: 1.65;">
-                        Consolidarnos como el ISP referente en la región, reconocidos por nuestra innovación tecnológica, transparencia comercial y trato humano cercano.
+                <div class="pt-3" style="border-top: 1px solid rgba(255, 255, 255, 0.14);">
+                    <h3 class="h5 fw-bold text-white mb-1">Nuestra visión</h3>
+                    <p class="mb-0" style="color: #C3D5E8; font-size: 0.92rem; line-height: 1.65;">
+                        Ser el proveedor de referencia en la región, reconocido por nuestra estabilidad, precios transparentes y atención humana directa.
                     </p>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Valores Fundamentales (Editorial Limpio) -->
-    <div class="pt-5" style="border-top: 1px solid var(--rivas-border);">
+    <div class="pt-3">
         <div class="mb-4">
-            <span class="rivas-kicker mb-2">Cultura Corporativa</span>
-            <h2 class="rivas-h2 mb-2">Nuestros Valores Fundamentales</h2>
-            <p class="text-slate mb-0">Principios que guían nuestro trabajo técnico y atención diaria.</p>
+            <h2 class="rivas-h2 mb-1">Cómo entendemos el servicio</h2>
+            <p class="text-slate mb-0">Principios simples que guían cada instalación y cada reporte que atendemos.</p>
         </div>
 
         <div class="row g-4">
-            <div class="col-md-4">
-                <div class="rivas-surface p-4 h-100">
-                    <i class="bi bi-gem text-primary fs-4 d-block mb-3"></i>
-                    <h3 class="rivas-h3 mb-2">Transparencia Total</h3>
-                    <p class="rivas-text-secondary mb-0">Precios claros con IVA incluido, sin cobros sorpresa, letras pequeñas ni contratos con cláusulas forzosas.</p>
+            <div class="col-md-4 rivas-scroll-item" style="transition-delay: 0ms;">
+                <div class="valor-card">
+                    <span class="fw-bold d-block mb-2" style="color: var(--rivas-navy); font-size: 0.85rem;">01</span>
+                    <h3 class="h5 fw-bold mb-2">Transparencia total</h3>
+                    <p class="rivas-text-secondary mb-0">Precios claros con IVA incluido, sin cargos sorpresa, letras chiquitas ni contratos forzosos.</p>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="rivas-surface p-4 h-100">
-                    <i class="bi bi-people text-primary fs-4 d-block mb-3"></i>
-                    <h3 class="rivas-h3 mb-2">Cercanía y Empatía</h3>
-                    <p class="rivas-text-secondary mb-0">Atención técnica directa. Cuando te comunicas, te atiende un técnico de la región sin conmutadores automatizados interminables.</p>
+            <div class="col-md-4 rivas-scroll-item" style="transition-delay: 90ms;">
+                <div class="valor-card">
+                    <span class="fw-bold d-block mb-2" style="color: var(--rivas-navy); font-size: 0.85rem;">02</span>
+                    <h3 class="h5 fw-bold mb-2">Atención directa</h3>
+                    <p class="rivas-text-secondary mb-0">Cuando llamas o escribes al 954 124 4399 te atiende nuestro equipo local, sin conmutadores interminables.</p>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="rivas-surface p-4 h-100">
-                    <i class="bi bi-gear-wide-connected text-primary fs-4 d-block mb-3"></i>
-                    <h3 class="rivas-h3 mb-2">Innovación Continua</h3>
-                    <p class="rivas-text-secondary mb-0">Inversión constante en servidores locales, anillos troncales de fibra y enrutadores Gigabit de última generación.</p>
+            <div class="col-md-4 rivas-scroll-item" style="transition-delay: 180ms;">
+                <div class="valor-card">
+                    <span class="fw-bold d-block mb-2" style="color: var(--rivas-navy); font-size: 0.85rem;">03</span>
+                    <h3 class="h5 fw-bold mb-2">Red en mejora constante</h3>
+                    <p class="rivas-text-secondary mb-0">Invertimos de forma continua en fibra óptica, cajas NAP y equipos WiFi doble banda para mantener la señal estable.</p>
                 </div>
             </div>
         </div>

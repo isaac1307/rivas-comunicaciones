@@ -47,7 +47,7 @@
                     </div>
                 </div>
                 <div class="mt-3 pt-3 border-top border-white border-opacity-25 text-md-end text-center">
-                    <a href="https://wa.me/529541234567?text={{ urlencode('Hola Rivas Comunicaciones, acabo de registrar mi solicitud de instalación con folio ' . $reservacion->folio . ' a nombre de ' . $reservacion->nombre_solicitante . ' (' . ($reservacion->plan ? $reservacion->plan->nombre : 'Servicio') . '). Me gustaría confirmar la fecha de instalación.') }}" 
+                    <a href="https://wa.me/529541244399?text={{ urlencode('Hola Rivas Comunicaciones, acabo de registrar mi solicitud de instalación con folio ' . $reservacion->folio . ' a nombre de ' . $reservacion->nombre_solicitante . ' (' . ($reservacion->plan ? $reservacion->plan->nombre : 'Servicio') . '). Me gustaría confirmar la fecha de instalación.') }}" 
                        target="_blank" 
                        rel="noopener noreferrer" 
                        class="btn btn-light text-success fw-bold px-4 py-2_5 shadow-sm d-inline-flex align-items-center gap-2">
